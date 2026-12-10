@@ -1,0 +1,1824 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Repaso Matemáticas I</title>
+<meta name="claude:search" content="Aplicación de repaso de Matemáticas I de 1º de Bachillerato con ejercicios que se generan al azar, corrección automática y ayuda paso a paso cuando la respuesta es incorrecta. Incluye teoría con vídeos, simulacro de examen global y seguimiento del progreso. Parece un cuaderno cuadriculado con correcciones en boli rojo. También: banco de ejercicios, autoevaluación, logaritmos, ecuaciones, inecuaciones, Gauss, trigonometría.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday · estudio
+   IDEA un cuaderno cuadriculado de mates corregido por el profe con boli rojo
+   PICTURE la hoja del ejercicio: cuadrícula, margen rojo, notas manuscritas del corrector
+   COLOUR blanco papel, tinta azul bolígrafo #1b2f99, rojo corrector #d7263d, verde visto #13804b
+   TYPE Lexend (títulos) + Inter (texto) + Caveat (anotaciones del corrector)
+   LAYOUT banda azul con navegación; debajo, temas en columnas (portátil) o lista (móvil); la hoja ocupa el ancho */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1430);--ink:light-dark(#141c3d,#e4e9ff);--soft:light-dark(#5a6488,#9aa6d6);
+--blue:light-dark(#1b2f99,#8ea2ff);--band:light-dark(#1b2f99,#18246b);--bandInk:#ffffff;
+--grid:light-dark(#dfe8f6,#1c2652);--paper:light-dark(#ffffff,#121a3d);--line:light-dark(#c9d3ea,#2a3670);
+--red:light-dark(#d7263d,#ff6b7d);--redBg:light-dark(#fdecee,#3a1424);--green:light-dark(#13804b,#4fd18b);--greenBg:light-dark(#e6f5ec,#0f3324);
+--chip:light-dark(#eef2fc,#1a2350);--amber:light-dark(#9a5b00,#ffc062)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,Inter,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--band);color:var(--bandInk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.hbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;margin-right:auto}
+.brand svg{flex:none}
+.brand b{font:600 19px/1.1 Lexend,sans-serif;letter-spacing:-.01em}
+.brand small{display:block;font-size:13px;opacity:.8;font-weight:400}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a.on{background:#fff;color:#1b2f99}
+main{padding-block:28px 64px}
+.lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:stretch;margin-bottom:34px}
+.lead h1{font-size:clamp(32px,4.6vw,48px);color:var(--blue);margin-bottom:12px}
+.lead p{margin:0 0 10px;max-width:60ch;color:var(--ink)}
+.exam-cta{border-radius:14px;padding:22px;background:var(--band);color:#fff;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.exam-cta h2{font-size:24px}
+.exam-cta p{margin:0;color:#fff;opacity:.92;font-size:15px}
+.exam-cta .rows{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.exam-cta .rows span{background:rgba(255,255,255,.14);border-radius:6px;padding:3px 8px;font-size:13px}
+.exam-cta .btn{align-self:flex-start;margin-top:auto;background:#fff;color:#1b2f99;border:0}
+.demo{margin-top:18px;padding:14px 16px 14px 46px;max-width:560px}
+.demo::before{left:28px}
+.demo .stmt{margin:0 0 8px;font-size:16px}
+.demo .fake{display:flex;align-items:center;gap:8px}
+.demo .fake span{flex:1;border:1.5px solid var(--red);background:var(--redBg);border-radius:9px;padding:9px 12px;font-size:15px}
+.demo .fake b{font:700 24px Caveat,cursive;color:var(--red)}
+.demo .note{margin-top:10px;font-size:15px}
+.tema{margin-top:30px}
+.tema h2{font-size:22px;margin-bottom:12px;display:flex;align-items:baseline;gap:10px}
+.tema h2 span{font:500 14px Inter,sans-serif;color:var(--soft);letter-spacing:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper);display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:19px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.meter{height:8px;border-radius:5px;background:var(--chip);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green);border-radius:5px}
+.mrow{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.card .acts{display:flex;gap:8px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 16px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:light-dark(#fff,#0e1430);font-weight:600;text-decoration:none;font-size:15px}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.red{background:transparent;border-color:var(--red);color:var(--red)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:default}
+.crumb{font-size:14px;margin-bottom:8px}
+.crumb a{text-decoration:none}
+.thead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;margin-bottom:16px}
+.thead h1{font-size:clamp(30px,4vw,42px);color:var(--blue);margin-right:auto}
+.tabs{display:flex;gap:4px;background:var(--chip);border-radius:10px;padding:4px}
+.tabs a{padding:8px 16px;border-radius:7px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink)}
+.tabs a.on{background:var(--paper);color:var(--blue);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500;min-height:36px}
+.chip.on{border-color:var(--blue);background:var(--blue);color:light-dark(#fff,#0e1430)}
+.chip em{font-style:normal;font-size:12px;opacity:.75;margin-left:4px}
+.sheet{position:relative;border:1px solid var(--line);border-radius:14px;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;padding:20px 20px 22px 52px}
+.sheet::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:var(--red);opacity:.55}
+.stop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-size:13px;font-weight:600;color:var(--blue);background:var(--chip);border-radius:6px;padding:3px 9px}
+.lvl-Examen{color:var(--red)}
+.tries{font-size:13px;color:var(--soft)}
+.stmt{font-size:17px;color:var(--ink);margin:6px 0 14px}
+.stmt mjx-container[display=true]{margin:.7em 0!important}
+.fields{display:grid;gap:12px;margin-bottom:12px}
+.field label.l{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.inrow{display:flex;align-items:center;gap:8px}
+.inrow input{flex:1;font:16px/1.3 Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);min-height:46px;max-width:520px}
+.field.ok input{border-color:var(--green);background:var(--greenBg)}
+.field.bad input{border-color:var(--red);background:var(--redBg)}
+.mark{width:26px;flex:none;font:700 24px Caveat,cursive;text-align:center}
+.field.ok .mark{color:var(--green)}.field.bad .mark{color:var(--red)}
+.prev{font-size:14px;color:var(--soft);min-height:0;margin-top:4px}
+.err{color:var(--red);font-size:14px;margin-top:4px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--paper);cursor:pointer;max-width:520px}
+.opts.row{flex-direction:row;flex-wrap:wrap}
+.opts input{width:18px;height:18px;accent-color:var(--blue)}
+.field.ok .opts label:has(input:checked){border-color:var(--green);background:var(--greenBg)}
+.field.bad .opts label:has(input:checked){border-color:var(--red);background:var(--redBg)}
+.palette{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.palette button{min-width:40px;min-height:38px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.note{margin-top:16px;border-left:3px solid var(--red);background:var(--redBg);border-radius:0 10px 10px 0;padding:10px 14px}
+.note .pen{font:700 22px/1 Caveat,cursive;color:var(--red);display:block;margin-bottom:4px}
+.note p{margin:4px 0}
+.note.good{border-color:var(--green);background:var(--greenBg)}
+.note.good .pen{color:var(--green)}
+.guide{margin-top:16px;border:1px dashed var(--blue);border-radius:12px;padding:14px 16px;background:color-mix(in srgb,var(--paper) 88%,transparent)}
+.guide h3{font-size:17px;color:var(--blue);margin-bottom:8px}
+.step{padding:10px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step .sq{font-weight:500;margin-bottom:6px}
+.step .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:light-dark(#fff,#0e1430);font-size:13px;font-weight:700;margin-right:6px}
+.step.done .n{background:var(--green)}
+.step .got{color:var(--green);font-weight:500}
+.step .hint{margin-top:8px;color:var(--ink);background:var(--redBg);border-radius:8px;padding:8px 10px;font-size:15px}
+.step .hint b{font:700 19px Caveat,cursive;color:var(--red);margin-right:4px}
+.sol{margin-top:16px;border-top:2px solid var(--blue);padding-top:12px}
+.sol h3{font-size:18px;color:var(--blue);margin-bottom:6px}
+.sol .final{font-weight:600}
+details.sol summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.scroll{overflow-x:auto;max-width:100%}
+table.signs,table.tt{border-collapse:collapse;margin:8px 0;font-size:14px}
+table.signs th,table.signs td,table.tt th,table.tt td{border:1px solid var(--line);padding:6px 10px;text-align:center;white-space:nowrap}
+td.pos{color:var(--green);font-weight:700}td.neg{color:var(--red);font-weight:700}
+.plot{max-width:300px}
+.plot svg{width:100%;height:auto;display:block;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.plot .g{stroke:var(--grid);stroke-width:1}.plot .ax{stroke:var(--soft);stroke-width:1.5}
+.plot .reg{fill:color-mix(in srgb,var(--blue) 22%,transparent)}
+.plot .l1{stroke:var(--blue);stroke-width:2.2}.plot .l2{stroke:var(--amber);stroke-width:2.2}
+.plot .pin{fill:var(--green)}.plot .pout{fill:var(--red)}
+.plot .cap{font-size:13px;color:var(--soft);margin:4px 0 0}
+.theory{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.theory article{max-width:72ch}
+.theory h3{font-size:20px;color:var(--blue);margin:22px 0 8px}
+.theory h3:first-child{margin-top:0}
+.theory p,.theory li{margin:6px 0}
+.formulas{border:1px solid var(--line);border-radius:10px;padding:4px 14px;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.example{border-left:3px solid var(--blue);background:var(--chip);border-radius:0 10px 10px 0;padding:8px 14px;margin:12px 0}
+.ex-h{font-weight:700;color:var(--blue);margin:2px 0}
+ul.errs li::marker{content:"✗  ";color:var(--red);font-weight:700}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:440px}
+.quad div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;background:var(--paper)}
+code{background:var(--chip);padding:1px 5px;border-radius:4px;font-size:14px}
+aside.vids{position:sticky;top:16px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper)}
+aside.vids h3{font-size:17px;margin:0 0 10px;color:var(--ink)}
+.vid{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
+.vid:first-of-type{border-top:0}
+.vid svg{flex:none;margin-top:1px}
+.vid:hover span{text-decoration:underline}
+aside.vids .btn{width:100%;margin-top:10px}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:4px}
+.qhead h2{font-size:18px}
+.pts{font:700 22px Caveat,cursive;color:var(--red);white-space:nowrap}
+.exam-list{display:grid;gap:16px}
+.timer{font:600 20px Lexend,sans-serif;color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
+.score{display:flex;align-items:center;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:18px 22px;background:var(--paper);margin-bottom:18px}
+.score .big{font:700 clamp(48px,8vw,72px)/1 Lexend,sans-serif;color:var(--red)}
+.score .big small{font-size:.4em;color:var(--soft)}
+.score p{margin:0;max-width:52ch}
+.stats{width:100%;border-collapse:collapse;font-size:15px}
+.stats th,.stats td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.stats td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.help{font-size:14px;color:var(--soft);margin-top:10px}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+mjx-container{color:inherit}
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+@media(max-width:860px){.lead{grid-template-columns:minmax(0,1fr)}.theory{grid-template-columns:minmax(0,1fr)}aside.vids{position:static}}
+@media(max-width:600px){.sheet{padding:16px 14px 18px 34px}.sheet::before{left:20px}.stmt{font-size:16px}nav a{padding:7px 9px;font-size:14px}.hbar{gap:10px}.thead{align-items:flex-start}}
+@media(prefers-reduced-motion:no-preference){.note,.guide,.step{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+
+<header><div class="wrap hbar">
+  <a class="brand" href="#inicio"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="3" width="30" height="28" rx="4" fill="#fff"/><path d="M8 3v28" stroke="#d7263d" stroke-width="2"/><path d="M12 13h16M12 19h16M12 25h10" stroke="#c9d3ea" stroke-width="1.5"/><path d="M14 18l4 4 8-10" fill="none" stroke="#d7263d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Cuaderno de repaso</b><small>Matemáticas I · 1.º Bachillerato</small></span></a>
+  <nav id="nav"><a href="#inicio" data-v="inicio">Temas</a><a href="#simulacro" data-v="simulacro">Simulacro</a><a href="#progreso" data-v="progreso">Progreso</a></nav>
+</div></header>
+<main class="wrap" id="app"><p>Cargando ejercicios…</p></main>
+
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, options: { ignoreHtmlClass: 'tex2jax_ignore', enableMenu: false }, svg: { fontCache: 'global' },
+  startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => { (window.__mjq || []).forEach(el => window.typeset && window.typeset(el)); window.__mjq = []; }); } } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
+<script>
+{
+// ===================== NÚCLEO MATEMÁTICO =====================
+const R = {
+  seed: Date.now() % 2147483647 || 1,
+  next() { this.seed = this.seed * 16807 % 2147483647; return (this.seed - 1) / 2147483646; },
+  int(a, b) { return a + Math.floor(this.next() * (b - a + 1)); },
+  pick(arr) { return arr[Math.floor(this.next() * arr.length)]; },
+  nz(a, b) { let v; do { v = this.int(a, b); } while (v === 0); return v; },
+  shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(this.next() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+  chance(p) { return this.next() < p; }
+};
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; };
+const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+
+class Q {
+  constructor(n, d = 1) { if (d === 0) throw new Error('div0'); if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); this.n = n / g; this.d = d / g; }
+  static of(x) { return x instanceof Q ? x : new Q(x, 1); }
+  add(o) { o = Q.of(o); return new Q(this.n * o.d + o.n * this.d, this.d * o.d); }
+  sub(o) { o = Q.of(o); return new Q(this.n * o.d - o.n * this.d, this.d * o.d); }
+  mul(o) { o = Q.of(o); return new Q(this.n * o.n, this.d * o.d); }
+  div(o) { o = Q.of(o); return new Q(this.n * o.d, this.d * o.n); }
+  neg() { return new Q(-this.n, this.d); }
+  get v() { return this.n / this.d; }
+  isInt() { return this.d === 1; }
+  tex() { if (this.d === 1) return String(this.n); return (this.n < 0 ? '-' : '') + '\\frac{' + Math.abs(this.n) + '}{' + this.d + '}'; }
+  str() { return this.d === 1 ? String(this.n) : this.n + '/' + this.d; }
+}
+
+// número decimal → texto con coma
+const dec = (x, p = 4) => { const r = Math.round(x * 10 ** p) / 10 ** p; return String(r).replace('.', ','); };
+// aproxima un real por fracción (para mostrar)
+function toFrac(x, maxD = 200) {
+  if (!isFinite(x)) return null;
+  for (let d = 1; d <= maxD; d++) { const n = Math.round(x * d); if (Math.abs(n / d - x) < 1e-9) return new Q(n, d); }
+  return null;
+}
+function numTex(x) {
+  if (x === Infinity) return '+\\infty'; if (x === -Infinity) return '-\\infty';
+  const f = toFrac(x); if (f) return f.tex();
+  return dec(x, 4);
+}
+// √(n) simplificado: devuelve [s, r] con n = s²·r
+function sqrtSplit(n) { let s = 1, r = n; for (let k = 2; k * k <= r; k++) { while (r % (k * k) === 0) { r /= k * k; s *= k; } } return [s, r]; }
+// TeX de  (a·√r)/b  ya reducido; a puede ser negativo
+function radTex(a, r, b) {
+  if (r === 1) return new Q(a, b).tex();
+  const g = gcd(a, b); a /= g; b /= g; if (b < 0) { a = -a; b = -b; }
+  const sign = a < 0 ? '-' : ''; const A = Math.abs(a);
+  const top = (A === 1 ? '' : A) + '\\sqrt{' + r + '}';
+  return b === 1 ? sign + top : sign + '\\frac{' + top + '}{' + b + '}';
+}
+// TeX de p/√h2 racionalizado (p entero)
+function overSqrtTex(p, h2) { const [s, r] = sqrtSplit(h2); return radTex(p, r, s * r); }
+
+// ---------- Polinomios (coeficientes de grado bajo a alto) ----------
+const P = {
+  mul(a, b) { const r = Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => { r[i + j] += x * y; })); return r; },
+  add(a, b) { const n = Math.max(a.length, b.length); const r = []; for (let i = 0; i < n; i++) r.push((a[i] || 0) + (b[i] || 0)); return P.trim(r); },
+  scale(a, k) { return a.map(x => x * k); },
+  trim(a) { a = a.slice(); while (a.length > 1 && Math.abs(a[a.length - 1]) < 1e-12) a.pop(); return a; },
+  fromRoots(roots, lead = 1) { let p = [lead]; roots.forEach(r => { p = P.mul(p, [-r, 1]); }); return p; },
+  ev(a, x) { let s = 0; for (let i = a.length - 1; i >= 0; i--) s = s * x + a[i]; return s; },
+  tex(a, v = 'x') {
+    a = P.trim(a); let out = '';
+    for (let i = a.length - 1; i >= 0; i--) {
+      const c = a[i]; if (c === 0) continue;
+      const cf = c instanceof Q ? c : null; const val = cf ? cf.v : c;
+      const abs = Math.abs(val); const sign = val < 0 ? '-' : '+';
+      let cs = cf ? new Q(Math.abs(cf.n), cf.d).tex() : String(abs);
+      if (i > 0 && abs === 1) cs = '';
+      const vp = i === 0 ? '' : i === 1 ? v : v + '^{' + i + '}';
+      out += (out === '' ? (sign === '-' ? '-' : '') : ' ' + sign + ' ') + cs + vp;
+    }
+    return out || '0';
+  },
+  // factor lineal (x - r) en TeX
+  lin(r, v = 'x') { if (r === 0) return v; const q = Q.of(r); return '(' + v + (q.v > 0 ? ' - ' : ' + ') + new Q(Math.abs(q.n), q.d).tex() + ')'; }
+};
+
+// ===================== PARSER DE RESPUESTAS =====================
+function normInput(s) {
+  return String(s).trim()
+    .replace(/[−–—]/g, '-').replace(/[·×]/g, '*').replace(/÷/g, '/')
+    .replace(/²/g, '^2').replace(/³/g, '^3')
+    .replace(/λ|α|k/g, 't')
+    .replace(/\s+/g, ' ');
+}
+function tokenize(s) {
+  const toks = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (c === ' ') { i++; continue; }
+    if (/[0-9.,]/.test(c)) { let j = i; while (j < s.length && /[0-9.,]/.test(s[j])) j++; const raw = s.slice(i, j).replace(',', '.'); if (raw.split('.').length > 2) throw new Error('número mal escrito: ' + s.slice(i, j)); toks.push({ k: 'num', v: parseFloat(raw) }); i = j; continue; }
+    if (c === '√' || c === '∛') { toks.push({ k: 'fn', v: c === '√' ? 'sqrt' : 'cbrt' }); i++; continue; }
+    if (c === 'π') { toks.push({ k: 'num', v: Math.PI }); i++; continue; }
+    if (c === '∞') { toks.push({ k: 'num', v: Infinity }); i++; continue; }
+    if (/[a-zA-ZñÑ]/.test(c)) {
+      let j = i; while (j < s.length && /[a-zA-ZñÑ]/.test(s[j])) j++;
+      let w = s.slice(i, j).toLowerCase();
+      // separa palabras pegadas tipo "xsqrt" o "2xy"
+      const fns = ['sqrt', 'raiz', 'cbrt', 'log', 'ln', 'sen', 'sin', 'cos', 'tan', 'tg', 'pi', 'inf', 'infinito'];
+      while (w.length) {
+        const f = fns.find(f => w.startsWith(f));
+        if (f) {
+          if (f === 'pi') toks.push({ k: 'num', v: Math.PI });
+          else if (f === 'inf' || f === 'infinito') { toks.push({ k: 'num', v: Infinity }); if (f === 'inf' && w.startsWith('infinito')) { w = w.slice(8); continue; } }
+          else toks.push({ k: 'fn', v: f === 'raiz' ? 'sqrt' : f === 'sin' ? 'sen' : f === 'tg' ? 'tan' : f });
+          w = w.slice(f === 'inf' && w.startsWith('infinito') ? 8 : f.length);
+        } else {
+          const ch = w[0];
+          if (ch === 'x' || ch === 'y' || ch === 'z' || ch === 't') toks.push({ k: 'var', v: ch });
+          else if (ch === 'e') toks.push({ k: 'num', v: Math.E });
+          else throw new Error('no entiendo «' + s.slice(i, j) + '»');
+          w = w.slice(1);
+        }
+      }
+      i = j; continue;
+    }
+    if ('+-*/^()[]'.includes(c)) { toks.push({ k: 'op', v: c === '[' ? '(' : c === ']' ? ')' : c }); i++; continue; }
+    throw new Error('símbolo no válido: «' + c + '»');
+  }
+  return toks;
+}
+function parseExpr(str) {
+  const toks = tokenize(normInput(str)); let p = 0;
+  const peek = () => toks[p]; const eat = () => toks[p++];
+  const isOp = (v) => peek() && peek().k === 'op' && peek().v === v;
+  const startsPrimary = () => { const t = peek(); return t && (t.k === 'num' || t.k === 'var' || t.k === 'fn' || (t.k === 'op' && t.v === '(')); };
+  function expr() { let a = term(); while (isOp('+') || isOp('-')) { const o = eat().v; a = { t: 'op', o, a, b: term() }; } return a; }
+  function term() { let a = unary(); for (;;) { if (isOp('*') || isOp('/')) { const o = eat().v; a = { t: 'op', o, a, b: unary() }; } else if (startsPrimary()) { a = { t: 'op', o: '*', a, b: power() }; } else break; } return a; }
+  function unary() { if (isOp('-')) { eat(); return { t: 'neg', a: unary() }; } if (isOp('+')) { eat(); return unary(); } return power(); }
+  function power() { const b = primary(); if (isOp('^')) { eat(); return { t: 'op', o: '^', a: b, b: unary() }; } return b; }
+  function primary() {
+    const t = eat(); if (!t) throw new Error('la expresión está incompleta');
+    if (t.k === 'num') return { t: 'num', v: t.v };
+    if (t.k === 'var') return { t: 'var', n: t.v };
+    if (t.k === 'fn') { const arg = power(); return { t: 'fn', f: t.v, a: arg }; }
+    if (t.k === 'op' && t.v === '(') { const e = expr(); if (!isOp(')')) throw new Error('falta cerrar un paréntesis'); eat(); return e; }
+    throw new Error('sobra «' + t.v + '»');
+  }
+  const ast = expr(); if (p < toks.length) throw new Error('sobra algo al final: «' + (toks[p].v) + '»');
+  return ast;
+}
+function evalAst(n, env = {}) {
+  switch (n.t) {
+    case 'num': return n.v;
+    case 'var': if (!(n.n in env)) throw new Error('la respuesta no debería llevar «' + n.n + '»'); return env[n.n];
+    case 'neg': return -evalAst(n.a, env);
+    case 'fn': { const a = evalAst(n.a, env); switch (n.f) { case 'sqrt': return Math.sqrt(a); case 'cbrt': return Math.cbrt(a); case 'log': return Math.log10(a); case 'ln': return Math.log(a); case 'sen': return Math.sin(a * Math.PI / 180); case 'cos': return Math.cos(a * Math.PI / 180); case 'tan': return Math.tan(a * Math.PI / 180); } }
+    case 'op': { const a = evalAst(n.a, env), b = evalAst(n.b, env); switch (n.o) { case '+': return a + b; case '-': return a - b; case '*': return a * b; case '/': return a / b; case '^': return Math.pow(a, b); } }
+  }
+  return NaN;
+}
+const hasVar = (n) => n.t === 'var' || (n.a && hasVar(n.a)) || (n.b && hasVar(n.b));
+// lista de factores de nivel superior (para comprobar si está factorizado)
+function topFactors(n) {
+  if (n.t === 'op' && n.o === '*') return topFactors(n.a).concat(topFactors(n.b));
+  if (n.t === 'neg') return topFactors(n.a);
+  if (n.t === 'op' && n.o === '^' && n.b.t === 'num') return topFactors(n.a).map(f => f);
+  return [n];
+}
+// ajusta un polinomio a una función (grado ≤ 8) — coeficientes bajo→alto
+function fitPoly(f, maxDeg = 8) {
+  const xs = [], ys = [];
+  for (let i = 0; i <= maxDeg; i++) { const x = i - 3; xs.push(x); ys.push(f(x)); }
+  // diferencias divididas → forma de Newton → coeficientes
+  const n = xs.length, c = ys.slice();
+  for (let j = 1; j < n; j++) for (let i = n - 1; i >= j; i--) c[i] = (c[i] - c[i - 1]) / (xs[i] - xs[i - j]);
+  let poly = [c[n - 1]];
+  for (let k = n - 2; k >= 0; k--) { poly = P.mul(poly, [-xs[k], 1]); poly[0] += c[k]; }
+  poly = poly.map(v => Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : v);
+  return P.trim(poly);
+}
+
+// ---------- comparación numérica ----------
+const close = (a, b, tol = 1e-6) => (a === b) || (isFinite(a) && isFinite(b) && Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)));
+function parseNum(str) {
+  const s = normInput(str); if (s === '') throw new Error('escribe un número');
+  const v = evalAst(parseExpr(s)); if (!isFinite(v) && Math.abs(v) !== Infinity) throw new Error('no es un número válido'); return v;
+}
+const EMPTY_WORDS = /^(no( tiene)?( solucion(es)?| solución(es)?)?|ninguna|sin solucion|sin solución|∅|vacio|vacío|o|ø|\{\})$/i;
+function parseSet(str) {
+  const s = normInput(str).toLowerCase();
+  if (EMPTY_WORDS.test(s)) return [];
+  let parts;
+  if (s.includes(';')) parts = s.split(';');
+  else if (/ y /.test(s)) parts = s.split(/ y /);
+  else if (/, /.test(s)) parts = s.split(/, /);
+  else if ((s.match(/,/g) || []).length > 1) parts = s.split(',');
+  else parts = [s];
+  return parts.map(x => x.replace(/^\s*x\s*=\s*/, '').trim()).filter(x => x !== '').map(parseNum);
+}
+function sameSet(a, b) {
+  const ua = uniq(a), ub = uniq(b); if (ua.length !== ub.length) return false;
+  return ua.every(x => ub.some(y => close(x, y, 1e-5)));
+}
+function uniq(a) { const r = []; a.forEach(x => { if (!r.some(y => close(x, y, 1e-7))) r.push(x); }); return r.sort((x, y) => x - y); }
+
+// ---------- conjuntos de intervalos ----------
+// pieza: {a, b, ca, cb} (ca/cb: extremo cerrado). Punto aislado: a=b, ca=cb=true
+const I = {
+  norm(list) {
+    const L = list.filter(p => p.a < p.b || (close(p.a, p.b) && p.ca && p.cb)).map(p => ({ ...p, ca: isFinite(p.a) && p.ca, cb: isFinite(p.b) && p.cb }));
+    L.sort((x, y) => x.a - y.a || (y.ca - x.ca));
+    const out = [];
+    for (const p of L) {
+      const q = out[out.length - 1];
+      if (q && (p.a < q.b - 1e-9 || (close(p.a, q.b) && (p.ca || q.cb)))) {
+        if (p.b > q.b + 1e-9) { q.b = p.b; q.cb = p.cb; } else if (close(p.b, q.b)) q.cb = q.cb || p.cb;
+        if (close(p.a, q.a)) q.ca = q.ca || p.ca;
+      } else out.push({ ...p });
+    }
+    return out;
+  },
+  inter(A, B) {
+    const out = [];
+    for (const p of A) for (const q of B) {
+      let a, ca, b, cb;
+      if (p.a > q.a + 1e-9) { a = p.a; ca = p.ca; } else if (q.a > p.a + 1e-9) { a = q.a; ca = q.ca; } else { a = p.a; ca = p.ca && q.ca; }
+      if (p.b < q.b - 1e-9) { b = p.b; cb = p.cb; } else if (q.b < p.b - 1e-9) { b = q.b; cb = q.cb; } else { b = p.b; cb = p.cb && q.cb; }
+      if (a < b - 1e-9 || (close(a, b) && ca && cb)) out.push({ a, b, ca, cb });
+    }
+    return I.norm(out);
+  },
+  union(A, B) { return I.norm(A.concat(B)); },
+  eq(A, B) {
+    A = I.norm(A); B = I.norm(B); if (A.length !== B.length) return false;
+    return A.every((p, i) => { const q = B[i]; return close(p.a, q.a, 1e-5) && close(p.b, q.b, 1e-5) && p.ca === q.ca && p.cb === q.cb; });
+  },
+  sameEnds(A, B) {
+    A = I.norm(A); B = I.norm(B); if (A.length !== B.length) return false;
+    return A.every((p, i) => close(p.a, B[i].a, 1e-5) && close(p.b, B[i].b, 1e-5));
+  },
+  tex(A) {
+    A = I.norm(A); if (!A.length) return '\\varnothing';
+    if (A.length === 1 && A[0].a === -Infinity && A[0].b === Infinity) return '\\mathbb{R}';
+    const pts = A.filter(p => close(p.a, p.b)); const ivs = A.filter(p => !close(p.a, p.b));
+    const parts = ivs.map(p => (p.ca ? '[' : '(') + numTex(p.a) + ',\\ ' + numTex(p.b) + (p.cb ? ']' : ')'));
+    if (pts.length) parts.push('\\{' + pts.map(p => numTex(p.a)).join(',\\ ') + '\\}');
+    return parts.join(' \\cup ');
+  },
+  contains(A, x) { return A.some(p => (x > p.a + 1e-12 || (close(x, p.a) && p.ca)) && (x < p.b - 1e-12 || (close(x, p.b) && p.cb))); },
+  all() { return [{ a: -Infinity, b: Infinity, ca: false, cb: false }]; },
+  parse(str) {
+    let s = normInput(str).replace(/\s/g, '');
+    if (EMPTY_WORDS.test(s) || s === '') return [];
+    if (/^(r|ℝ|todoslosreales|todoreal)$/i.test(s)) return I.all();
+    const pieces = s.split(/∪|U|u(?![a-z])/).filter(x => x);
+    const out = [];
+    for (let pc of pieces) {
+      if (/^\{.*\}$/.test(pc)) { const inner = pc.slice(1, -1); const vals = inner.includes(';') ? inner.split(';') : inner.split(','); vals.forEach(v => { const x = parseNum(v); out.push({ a: x, b: x, ca: true, cb: true }); }); continue; }
+      const m = pc.match(/^([\[\(\]])(.*)([\]\)\[])$/);
+      if (!m) throw new Error('no reconozco «' + pc + '» como intervalo. Ejemplo: (-∞, 2] ∪ (5, +∞)');
+      const ca = m[1] === '[', cb = m[3] === ']';
+      let inner = m[2], ends;
+      if (inner.includes(';')) ends = inner.split(';');
+      else { const c = inner.split(','); if (c.length === 2) ends = c; else throw new Error('separa los extremos con «;» si usas decimales con coma (o usa fracciones)'); }
+      const a = parseNum(ends[0].replace(/^\+/, '')), b = parseNum(ends[1].replace(/^\+/, ''));
+      if (a > b) throw new Error('en «' + pc + '» el primer extremo debe ser el menor');
+      out.push({ a, b, ca, cb });
+    }
+    return I.norm(out);
+  }
+};
+// resuelve  k·Π(x-r)^m / Π(x-s)^n  REL 0 por tabla de signos
+function signSolve(num, den, rel, k = 1) {
+  const crit = uniq(num.map(f => f.r).concat(den.map(f => f.r)));
+  const sgn = (x) => { let s = k; num.forEach(f => { s *= Math.pow(x - f.r, f.m); }); den.forEach(f => { s /= Math.pow(x - f.r, f.m); }); return s; };
+  const ok = (v) => rel === '>' ? v > 0 : rel === '>=' ? v >= 0 : rel === '<' ? v < 0 : v <= 0;
+  const pts = [-Infinity].concat(crit, [Infinity]); const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    const mid = a === -Infinity ? b - 1 : b === Infinity ? a + 1 : (a + b) / 2;
+    if (ok(sgn(mid))) out.push({ a, b, ca: false, cb: false });
+  }
+  if (rel === '>=' || rel === '<=') crit.forEach(c => { if (!den.some(f => close(f.r, c))) out.push({ a: c, b: c, ca: true, cb: true }); });
+  return I.norm(out);
+}
+// tabla de signos en HTML (para la solución)
+function signTableHTML(num, den, k = 1) {
+  const crit = uniq(num.map(f => f.r).concat(den.map(f => f.r)));
+  const pts = [-Infinity].concat(crit, [Infinity]); const cols = [];
+  for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1]; cols.push(a === -Infinity ? b - 1 : b === Infinity ? a + 1 : (a + b) / 2); }
+  const head = cols.map((_, i) => '<th>$' + (i === 0 ? '(-\\infty,' + numTex(pts[1]) + ')' : i === cols.length - 1 ? '(' + numTex(pts[i]) + ',+\\infty)' : '(' + numTex(pts[i]) + ',' + numTex(pts[i + 1]) + ')') + '$</th>').join('');
+  const row = (label, f) => '<tr><td>$' + label + '$</td>' + cols.map(x => { const v = f(x); return '<td class="' + (v > 0 ? 'pos' : 'neg') + '">' + (v > 0 ? '+' : '−') + '</td>'; }).join('') + '</tr>';
+  let rows = '';
+  num.forEach(f => { rows += row(f.m > 1 ? P.lin(f.r) + '^{' + f.m + '}' : P.lin(f.r).replace(/^\((.*)\)$/, '$1'), x => Math.pow(x - f.r, f.m)); });
+  den.forEach(f => { rows += row(f.m > 1 ? P.lin(f.r) + '^{' + f.m + '}' : P.lin(f.r).replace(/^\((.*)\)$/, '$1'), x => Math.pow(x - f.r, f.m)); });
+  rows += row('\\text{Total}', x => { let s = k; num.forEach(f => { s *= Math.pow(x - f.r, f.m); }); den.forEach(f => { s /= Math.pow(x - f.r, f.m); }); return s; });
+  return '<div class="scroll"><table class="signs"><tr><th></th>' + head + '</tr>' + rows + '</table></div>';
+}
+
+// ===================== GENERADORES DE EJERCICIOS =====================
+// Cada generador devuelve: {statement, fields:[...], steps:[...], solution, diagnose(vals,res)}
+const G = {};
+const linTex = (a, b, v = 'x') => P.tex([b, a], v);           // a·x + b
+const absTex = (r) => '|' + P.lin(r).slice(1, -1) + '|';       // |x - r|
+const sgnTerm = (c, first = false) => (c < 0 ? (first ? '-' : ' - ') : (first ? '' : ' + ')) + Math.abs(c);
+const logB = (B) => B === 10 ? '\\log' : '\\log_{' + B + '}';
+const setTex = (arr) => arr.length ? arr.map(numTex).join(';\\ ') : '\\text{no tiene solución}';
+const relTex = { '<': '<', '<=': '\\le', '>': '>', '>=': '\\ge' };
+const flip = { '<': '>', '<=': '>=', '>': '<', '>=': '<=' };
+function rayFrom(r, rel) { // x REL r
+  if (rel === '<') return [{ a: -Infinity, b: r, ca: false, cb: false }];
+  if (rel === '<=') return [{ a: -Infinity, b: r, ca: false, cb: true }];
+  if (rel === '>') return [{ a: r, b: Infinity, ca: false, cb: false }];
+  return [{ a: r, b: Infinity, ca: true, cb: false }];
+}
+
+// ---------------- TEMA 1 · LOGARITMOS ----------------
+G.log_def = () => {
+  const base = R.pick([2, 3, 5, 10, 2, 3, 4, '1/2', '1/3']);
+  const frac = typeof base === 'string'; const b = frac ? +base.slice(2) : base;
+  const bTex = frac ? '\\frac{1}{' + b + '}' : String(b);
+  let k, Ntex, Nval;
+  const mode = R.pick(['calc', 'calc', 'calc', 'arg']);
+  if (!frac && R.chance(0.3)) { // exponente fraccionario
+    const [p, q] = R.pick([[1, 2], [1, 3], [2, 3], [3, 2], [-1, 2], [5, 2]]);
+    k = p / q; Nval = Math.pow(b, k);
+    if (p === 1 && q === 2) Ntex = '\\sqrt{' + b + '}';
+    else if (p === -1) Ntex = '\\frac{1}{\\sqrt{' + b + '}}';
+    else if (p === 3 && q === 2) Ntex = b + '\\sqrt{' + b + '}';
+    else if (p === 5 && q === 2) Ntex = (b * b) + '\\sqrt{' + b + '}';
+    else Ntex = '\\sqrt[' + q + ']{' + (p === 1 ? b : b + '^{' + p + '}') + '}';
+  } else {
+    k = R.pick([-3, -2, -1, 2, 3, 4, 5, 0, 1, -2]);
+    if (b === 10 && Math.abs(k) > 3) k = Math.sign(k) * 3;
+    const e = frac ? -k : k; // valor = b^e
+    Nval = Math.pow(b, e);
+    if (e >= 0) Ntex = String(Nval);
+    else if ([2, 4, 5, 10].includes(b) && R.chance(0.6)) Ntex = String(Nval).replace('.', '{,}');
+    else Ntex = '\\frac{1}{' + Math.pow(b, -e) + '}';
+  }
+  const kT = numTex(k);
+  if (mode === 'arg') {
+    return {
+      statement: 'Halla el valor de $x$: $$\\log_{' + bTex + '} x = ' + kT + '$$',
+      fields: [{ id: 'x', label: '$x =$', kind: 'num', exp: Nval, ansTex: Ntex }],
+      steps: [{ q: 'Por la definición, $\\log_b x = k \\iff b^k = x$. ¿Cuánto vale $' + bTex + '^{' + kT + '}$?', field: { kind: 'num', exp: Nval, ansTex: Ntex }, hint: 'Exponente negativo: $b^{-n}=\\frac{1}{b^n}$. Exponente fraccionario: $b^{p/q}=\\sqrt[q]{b^p}$.' }],
+      solution: '<p>Aplicamos la definición: $\\log_{' + bTex + '} x = ' + kT + ' \\iff x = ' + bTex.replace(/^(\\frac.*)$/, '\\left($1\\right)') + '^{' + kT + '} = ' + Ntex + '$.</p>',
+      diagnose(v) { const n = []; if (close(v.x, k)) n.push('Has copiado el exponente. Lo que piden es el número $x$ que resulta de elevar la base a ese exponente.'); else if (close(v.x, 1 / Nval)) n.push('Te sale el inverso. Revisa el signo del exponente: $b^{-n} = \\frac{1}{b^n}$.'); return n; }
+    };
+  }
+  return {
+    statement: 'Calcula aplicando la definición de logaritmo: $$\\log_{' + bTex + '} ' + Ntex + '$$',
+    fields: [{ id: 'x', label: 'Resultado', kind: 'num', exp: k, ansTex: kT }],
+    steps: [
+      { q: 'Escribe $' + Ntex + '$ como potencia de base $' + bTex + '$. ¿Cuál es el exponente?', field: { kind: 'num', exp: k, ansTex: kT }, hint: (Nval < 1 && !frac ? 'Es menor que 1, así que el exponente es negativo. ' : '') + (Ntex.includes('sqrt') ? 'Una raíz es un exponente fraccionario: $\\sqrt[q]{b^p} = b^{p/q}$.' : 'Ve multiplicando la base por sí misma hasta llegar al número.') }
+    ],
+    solution: '<p>Buscamos el exponente al que hay que elevar $' + bTex + '$ para obtener $' + Ntex + '$:</p><p>$$' + Ntex + ' = ' + (frac ? '\\left(' + bTex + '\\right)' : bTex) + '^{' + kT + '} \\;\\Rightarrow\\; \\log_{' + bTex + '} ' + Ntex + ' = ' + kT + '$$</p>',
+    diagnose(v) { const n = []; if (close(v.x, -k) && k !== 0) n.push('El signo está mal. Si el número es menor que 1 (con base mayor que 1), el logaritmo es negativo, y al revés.'); else if (k !== 0 && close(v.x, 1 / k)) n.push('Has invertido el exponente. Comprueba: $' + bTex + '^{\\text{tu resultado}}$ tiene que dar $' + Ntex + '$.'); else if (close(v.x, Nval)) n.push('Has dado el número, no el exponente. El logaritmo <em>es</em> un exponente.'); return n; }
+  };
+};
+
+G.log_props = () => {
+  const B = R.pick([3, 3, 2, 10]);
+  const Ks = B === 3 ? [[9, 2], [27, 3], [81, 4]] : B === 2 ? [[4, 2], [8, 3], [16, 4], [32, 5]] : [[100, 2], [1000, 3]];
+  const [K, k] = R.pick(Ks);
+  const p = R.pick([2.7, 1.5, 0.8, -1.2, 3.4, 2.1, -0.6, 1.8]);
+  const q = R.pick([-0.75, 0.5, 1.25, -0.4, 2.2, -1.5, 0.9]);
+  const r = R.pick([2, 3, 3, 4]); const m = R.pick([1, 2, 3]); const s = R.pick([1, 2]);
+  const u = R.pick([1, 1, 2]); const n = R.pick([1, 2, 3]);
+  const pw = (v, e) => e === 1 ? v : v + '^{' + e + '}';
+  const rad = (r === 2 ? '\\sqrt{' : '\\sqrt[' + r + ']{') + pw('a', m) + pw('b', s) + '}';
+  const den = K + '\\,(' + pw('a', u) + pw('b', n) + ')';
+  const rd = x => Math.round(x * 1e9) / 1e9;
+  const numV = rd((m * p + s * q) / r), denV = rd(k + u * p + n * q), ans = rd(numV - denV);
+  const L = logB(B);
+  const fx = (x) => dec(x, 4);
+  const variants = [
+    [(m * p + s * q) - denV, 'Se te ha olvidado que la raíz es un exponente $\\frac{1}{' + r + '}$: $' + L + rad + ' = \\frac{1}{' + r + '}\\left(' + m + L + ' a + ' + s + L + ' b\\right)$.'],
+    [numV - (k + u * p - n * q), 'Fallo de signos en el denominador: al restar $' + L + '(' + K + pw('a', u) + pw('b', n) + ')$ se restan <strong>todos</strong> sus términos, $-' + L + K + ' - ' + u + L + 'a - ' + n + L + 'b$.'],
+    [numV - (k - u * p - n * q), 'Fallo de signos: $\\log(' + K + '\\cdot a\\cdots)$ es una <em>suma</em> de logaritmos y al restarla cambian de signo todos los sumandos.'],
+    [numV - (K + u * p + n * q), '$' + L + ' ' + K + '$ no es $' + K + '$: como $' + K + ' = ' + B + '^{' + k + '}$, $' + L + ' ' + K + ' = ' + k + '$.'],
+    [(m * p) / r + s * q - denV, 'La raíz afecta a todo el radicando: hay que dividir entre ' + r + ' también el término de $b$.'],
+    [(p * m + q * s) / r - (k + p + q) , 'Los exponentes del denominador también bajan multiplicando: $' + L + pw('a', u) + pw('b', n) + ' = ' + u + L + ' a + ' + n + L + ' b$.']
+  ];
+  return {
+    statement: 'Sabiendo que $' + L + ' a = ' + fx(p) + '$ y $' + L + ' b = ' + fx(q) + '$, calcula: $$' + L + '\\left(\\frac{' + rad + '}{' + den + '}\\right)$$',
+    fields: [{ id: 'x', label: 'Resultado', kind: 'num', exp: ans, tol: 1e-3, ansTex: fx(ans) }],
+    steps: [
+      { q: 'Logaritmo del <strong>numerador</strong>: $' + L + rad + ' = $ ?', field: { kind: 'num', exp: numV, tol: 1e-3, ansTex: fx(numV) }, hint: 'La raíz es la potencia $\\frac{1}{' + r + '}$ y el producto se convierte en suma: $\\frac{1}{' + r + '}(' + m + '\\cdot ' + fx(p) + ' + ' + s + '\\cdot(' + fx(q) + '))$.' },
+      { q: 'Logaritmo del <strong>denominador</strong>: $' + L + '(' + K + pw('a', u) + pw('b', n) + ') = $ ?', field: { kind: 'num', exp: denV, tol: 1e-3, ansTex: fx(denV) }, hint: '$' + K + ' = ' + B + '^{' + k + '}$, así que $' + L + K + ' = ' + k + '$. Luego suma $' + u + L + 'a + ' + n + L + 'b$.' },
+      { q: 'Logaritmo del cociente = numerador − denominador:', field: { kind: 'num', exp: ans, tol: 1e-3, ansTex: fx(ans) }, hint: '$' + fx(numV) + ' - (' + fx(denV) + ')$. Cuidado con el paréntesis.' }
+    ],
+    solution: '<p>Usamos $\\log\\frac{M}{N} = \\log M - \\log N$, $\\log(MN)=\\log M+\\log N$, $\\log M^t = t\\log M$:</p>' +
+      '<p>$$' + L + '\\left(\\frac{' + rad + '}{' + den + '}\\right) = \\frac{1}{' + r + '}\\left(' + m + L + 'a + ' + s + L + 'b\\right) - \\left(' + L + K + ' + ' + u + L + 'a + ' + n + L + 'b\\right)$$</p>' +
+      '<p>$$= \\frac{1}{' + r + '}\\left(' + m + '\\cdot ' + fx(p) + ' + ' + s + '\\cdot (' + fx(q) + ')\\right) - \\left(' + k + ' + ' + u + '\\cdot ' + fx(p) + ' + ' + n + '\\cdot (' + fx(q) + ')\\right) = ' + fx(numV) + ' - (' + fx(denV) + ') = \\mathbf{' + fx(ans) + '}$$</p>',
+    diagnose(v) { const out = []; variants.forEach(([w, msg]) => { if (close(v.x, w, 1e-3) && !close(w, ans, 1e-3)) out.push(msg); }); return out.slice(0, 1); }
+  };
+};
+
+// ---------------- TEMA 1 · VALOR ABSOLUTO ----------------
+G.abs_ineq = () => {
+  const a = R.pick([1, 1, 2, 3]), b = R.nz(-6, 6), c = R.int(1, 7), rel = R.pick(['<', '<=', '>', '>=']);
+  const L = new Q(-c - b, a), Rr = new Q(c - b, a);
+  const inside = rel === '<' || rel === '<=', closed = rel.includes('=');
+  const sol = inside ? [{ a: L.v, b: Rr.v, ca: closed, cb: closed }] : [{ a: -Infinity, b: L.v, ca: false, cb: closed }, { a: Rr.v, b: Infinity, ca: closed, cb: false }];
+  const comp = inside ? [{ a: -Infinity, b: L.v, ca: false, cb: !closed }, { a: Rr.v, b: Infinity, ca: !closed, cb: false }] : [{ a: L.v, b: Rr.v, ca: !closed, cb: !closed }];
+  const e = '|' + linTex(a, b) + '|';
+  return {
+    statement: 'Resuelve y da la solución en forma de intervalo: $$' + e + ' ' + relTex[rel] + ' ' + c + '$$',
+    fields: [{ id: 'x', label: 'Solución', kind: 'interval', exp: sol }],
+    steps: [
+      { q: 'Extremo izquierdo: resuelve $' + linTex(a, b) + ' = ' + (-c) + '$', field: { kind: 'num', exp: L.v, ansTex: L.tex() }, hint: 'Pasa ' + b + ' al otro lado (cambia de signo) y divide entre ' + a + '.' },
+      { q: 'Extremo derecho: resuelve $' + linTex(a, b) + ' = ' + c + '$', field: { kind: 'num', exp: Rr.v, ansTex: Rr.tex() } },
+      { q: '¿La solución es el intervalo <em>entre</em> esos valores o lo de <em>fuera</em>? Escríbela:', field: { kind: 'interval', exp: sol }, hint: inside ? '$|u| ' + relTex[rel] + ' ' + c + '$ significa que $u$ está a distancia menor que ' + c + ' del 0: <strong>entre</strong> $-' + c + '$ y $' + c + '$.' : '$|u| ' + relTex[rel] + ' ' + c + '$ significa que $u$ está <strong>lejos</strong> del 0: a la izquierda de $-' + c + '$ o a la derecha de $' + c + '$.' }
+    ],
+    solution: inside
+      ? '<p>$$' + e + ' ' + relTex[rel] + ' ' + c + ' \\iff -' + c + ' ' + relTex[rel] + ' ' + linTex(a, b) + ' ' + relTex[rel] + ' ' + c + '$$</p><p>Restamos ' + b + (a > 1 ? ' y dividimos entre ' + a : '') + ': $' + L.tex() + ' ' + relTex[rel] + ' x ' + relTex[rel] + ' ' + Rr.tex() + '$.</p><p>Solución: $' + I.tex(sol) + '$</p>'
+      : '<p>$$' + e + ' ' + relTex[rel] + ' ' + c + ' \\iff ' + linTex(a, b) + ' ' + relTex[flip[rel]] + ' -' + c + ' \\;\\text{ o }\\; ' + linTex(a, b) + ' ' + relTex[rel] + ' ' + c + '$$</p><p>Es decir, $x ' + relTex[flip[rel]] + ' ' + L.tex() + '$ o $x ' + relTex[rel] + ' ' + Rr.tex() + '$.</p><p>Solución: $' + I.tex(sol) + '$</p>',
+    diagnose(v) {
+      const n = [];
+      if (I.sameEnds(v.x, comp)) n.push(inside ? 'Has dado la parte de <strong>fuera</strong>. Con $|\\,\\cdot\\,| ' + relTex[rel] + ' c$ la solución está <strong>entre</strong> los dos extremos.' : 'Has dado la parte de <strong>dentro</strong>. Con $|\\,\\cdot\\,| ' + relTex[rel] + ' c$ la solución son dos semirrectas, la de fuera.');
+      else if (I.sameEnds(v.x, sol)) n.push('Los extremos están bien, pero revisa si van abiertos o cerrados: ' + (closed ? 'con $\\le$ o $\\ge$ los extremos se incluyen, $[\\;]$.' : 'con $<$ o $>$ los extremos no se incluyen, $(\\;)$.'));
+      else { const L2 = (-c + b) / a, R2 = (c + b) / a; const t = inside ? [{ a: L2, b: R2 }] : [{ a: -Infinity, b: L2 }, { a: R2, b: Infinity }]; if (I.sameEnds(v.x, t.map(p => ({ ...p, ca: false, cb: false })))) n.push('Revisa el despeje: al pasar el ' + b + ' al otro lado tiene que cambiar de signo.'); }
+      return n;
+    }
+  };
+};
+
+G.abs_eq2 = () => {
+  for (let tries = 0; tries < 200; tries++) {
+    const p = R.int(-5, 3), q = R.int(p + 2, 6), m = R.pick([-3, -2, 2, 3, 1, -1]);
+    const x0 = R.int(-8, 8);
+    const nn = Math.abs(x0 - p) + m * x0 - Math.abs(x0 - q);
+    const regions = [{ lo: -Infinity, hi: p, sp: -1, sq: -1, name: 'x < ' + p }, { lo: p, hi: q, sp: 1, sq: -1, name: numTex(p) + ' \\le x < ' + q }, { lo: q, hi: Infinity, sp: 1, sq: 1, name: 'x \\ge ' + q }];
+    let bad = false; const sols = [], fake = [];
+    regions.forEach(rg => {
+      const A = rg.sp + m - rg.sq, Bc = -rg.sp * p + rg.sq * q - nn;
+      rg.A = A; rg.B = Bc;
+      if (A === 0) { if (Bc === 0) bad = true; rg.root = null; return; }
+      const xr = new Q(-Bc, A); rg.root = xr;
+      rg.valid = (rg.lo === -Infinity || xr.v >= rg.lo - 1e-9) && (rg.hi === Infinity || xr.v < rg.hi - 1e-9);
+      if (rg.valid) sols.push(xr.v); else fake.push(xr.v);
+    });
+    if (bad || !sols.length) continue;
+    const S = uniq(sols);
+    const lhs = absTex(p) + (m > 0 ? ' + ' : ' - ') + (Math.abs(m) === 1 ? '' : Math.abs(m)) + 'x';
+    const rhs = absTex(q) + sgnTerm(nn);
+    const fmtLin = (A, Bc) => P.tex([Bc, A]);
+    const regTxt = regions.map(rg => {
+      const lp = rg.sp < 0 ? '-(' + linTex(1, -p) + ')' : '(' + linTex(1, -p) + ')';
+      const lq = rg.sq < 0 ? '-(' + linTex(1, -q) + ')' : '(' + linTex(1, -q) + ')';
+      const res = rg.A === 0 ? 'no tiene solución (queda $' + (-rg.B) + ' = 0$, imposible)' : '$x = ' + rg.root.tex() + '$ → ' + (rg.valid ? '<strong>vale</strong>, está en el intervalo' : 'no vale, no está en el intervalo');
+      return '<li>Si $' + rg.name + '$: $' + lp + (m > 0 ? ' + ' : ' - ') + (Math.abs(m) === 1 ? '' : Math.abs(m)) + 'x = ' + lq + sgnTerm(nn) + '$, que da $' + fmtLin(rg.A, rg.B) + ' = 0$: ' + res + '</li>';
+    });
+    const regExp = regions.map(rg => rg.valid ? [rg.root.v] : []);
+    return {
+      statement: 'Resuelve la ecuación: $$' + lhs + ' = ' + rhs + '$$',
+      fields: [{ id: 'x', label: 'Solución(es)', kind: 'set', exp: S }],
+      steps: [
+        { q: '¿En qué valores de $x$ cambia de signo lo de dentro de cada valor absoluto? (sepáralos con ;)', field: { kind: 'set', exp: [p, q] }, hint: 'Iguala a cero lo de dentro de cada barra: $' + linTex(1, -p) + ' = 0$ y $' + linTex(1, -q) + ' = 0$.' },
+        ...regions.map((rg, i) => ({ q: 'Caso $' + rg.name + '$: quita las barras con el signo correcto y resuelve. ¿Qué solución <em>válida</em> hay en este tramo? (escribe «ninguna» si no hay)', field: { kind: 'set', exp: regExp[i] }, hint: 'En este tramo: $' + absTex(p) + ' = ' + (rg.sp < 0 ? '-(' + linTex(1, -p) + ')' : linTex(1, -p)) + '$ y $' + absTex(q) + ' = ' + (rg.sq < 0 ? '-(' + linTex(1, -q) + ')' : linTex(1, -q)) + '$. La ecuación queda $' + fmtLin(rg.A, rg.B) + ' = 0$. ' + (rg.root ? 'Sale $x=' + rg.root.tex() + '$: ¿está dentro de $' + rg.name + '$?' : '') })),
+        { q: 'Junta las soluciones válidas:', field: { kind: 'set', exp: S } }
+      ],
+      solution: '<p>Los valores absolutos cambian en $x=' + p + '$ y $x=' + q + '$. Estudiamos los tres tramos:</p><ul>' + regTxt.join('') + '</ul><p>Solución: $x = ' + setTex(S) + '$</p>',
+      diagnose(v) {
+        const n = []; const extra = v.x.filter(x => fake.some(f => close(f, x)));
+        extra.forEach(x => { const rg = regions.find(r => r.root && close(r.root.v, x)); n.push('$x = ' + numTex(x) + '$ sale al resolver el caso $' + rg.name + '$, pero <strong>no pertenece a ese tramo</strong>, así que se descarta. Comprueba siempre que la solución cae en su intervalo.'); });
+        if (!extra.length && v.x.length < S.length && v.x.every(x => S.some(s => close(s, x)))) n.push('Te falta alguna solución. ¿Has estudiado los tres tramos?');
+        return n;
+      }
+    };
+  }
+};
+
+// ---------------- TEMA 2 · POLINOMIOS ----------------
+function factorPlan() {
+  const nr = R.pick([2, 3, 3]); const roots = []; while (roots.length < nr) roots.push(R.nz(-3, 3));
+  const xPow = R.pick([0, 0, 1, 1, 2]); const lead = R.pick([1, 1, 1, 2, -1, 3]);
+  const irr = R.chance(0.25) && nr === 2 ? R.pick([1, 4, 2]) : 0;
+  let poly = P.fromRoots(roots.concat(Array(xPow).fill(0)), lead); if (irr) poly = P.mul(poly, [irr, 0, 1]);
+  const cnt = {}; roots.forEach(r => { cnt[r] = (cnt[r] || 0) + 1; });
+  const keys = Object.keys(cnt).map(Number).sort((a, b) => a - b);
+  const facTex = (lead === 1 ? '' : lead === -1 ? '-' : lead) + (xPow ? (xPow === 1 ? 'x' : 'x^{' + xPow + '}') : '') + keys.map(r => P.lin(r) + (cnt[r] > 1 ? '^{' + cnt[r] + '}' : '')).join('') + (irr ? '(x^2 + ' + irr + ')' : '');
+  return { poly, roots: keys, cnt, xPow, lead, irr, facTex };
+}
+G.factor = () => {
+  const F = factorPlan(); const ptex = P.tex(F.poly);
+  const allRoots = F.xPow ? [0].concat(F.roots) : F.roots;
+  const indep = F.xPow ? F.poly[F.xPow] : F.poly[0];
+  const steps = [];
+  if (F.xPow) steps.push({ q: 'No hay término independiente: saca factor común. ¿Cuál es la mayor potencia de $x$ que puedes sacar? (escribe el exponente)', field: { kind: 'num', exp: F.xPow }, hint: 'Mira el término de menor grado.' });
+  steps.push({ q: 'Busca las raíces enteras (Ruffini, probando divisores de $' + indep + '$). Escríbelas todas separadas por ;' + (F.xPow ? ' (incluye el 0)' : ''), field: { kind: 'set', exp: allRoots }, hint: 'Una raíz $a$ cumple $P(a)=0$. Prueba $\\pm1, \\pm2, \\pm3\\ldots$ Si una raíz se repite, sigue aplicando Ruffini al cociente.' });
+  steps.push({ q: 'Escribe la factorización completa:', field: { kind: 'factor', poly: F.poly, ansTex: F.facTex }, hint: 'Cada raíz $a$ da un factor $(x-a)$; no olvides el coeficiente principal $' + F.lead + '$' + (F.irr ? ' ni el factor de 2º grado que no tiene raíces reales' : '') + '.' });
+  return {
+    statement: 'Factoriza el polinomio: $$P(x) = ' + ptex + '$$',
+    fields: [{ id: 'x', label: '$P(x) =$', kind: 'factor', poly: F.poly, ansTex: F.facTex, placeholder: 'Ej.: 2x(x-1)^2(x+3)' }],
+    steps,
+    solution: (F.xPow ? '<p>Sacamos factor común $x' + (F.xPow > 1 ? '^{' + F.xPow + '}' : '') + '$.</p>' : '') +
+      '<p>Raíces enteras (divisores de ' + indep + ' que anulan el polinomio, por Ruffini): $' + F.roots.map(r => 'x=' + r + (F.cnt[r] > 1 ? '\\text{ (doble)}' : '')).join(',\\ ') + '$.</p>' +
+      (F.irr ? '<p>Queda el factor $x^2 + ' + F.irr + '$, que no tiene raíces reales ($x^2 = -' + F.irr + '$ imposible): es irreducible.</p>' : '') +
+      '<p>$$P(x) = ' + F.facTex + '$$</p>',
+    diagnose(v, res) {
+      const n = []; if (res.x && res.x.ok) return n;
+      try {
+        const ast = v.xAst; const f = x => evalAst(ast, { x });
+        const sp = fitPoly(f); const ratio = sp.length === F.poly.length ? F.poly[F.poly.length - 1] / sp[sp.length - 1] : null;
+        if (ratio && Math.abs(ratio - 1) > 1e-9 && P.trim(P.scale(sp, ratio)).every((c, i) => close(c, F.poly[i]))) n.push('Las raíces están bien, pero te falta el <strong>coeficiente principal</strong>: el polinomio empieza por $' + F.lead + 'x^{' + (F.poly.length - 1) + '}$.');
+        else {
+          const fr = topFactors(ast).filter(hasVar).map(fa => fitPoly(x => evalAst(fa, { x }))).filter(c => c.length === 2).map(c => -c[0] / c[1]);
+          const wrong = fr.filter(r => !allRoots.some(a => close(a, r)) && allRoots.some(a => close(a, -r)));
+          if (wrong.length) n.push('Ojo con el signo: si la raíz es $x=' + numTex(-wrong[0]) + '$, el factor es $' + P.lin(-wrong[0]) + '$, no $' + P.lin(wrong[0]) + '$.');
+          else n.push('Comprueba tu resultado: multiplica los factores y compáralo con $P(x)$. Por ejemplo, $P(2)=' + P.ev(F.poly, 2) + '$ pero tu expresión da $' + numTex(Math.round(f(2) * 1e6) / 1e6) + '$.');
+        }
+      } catch (e) { }
+      return n;
+    }
+  };
+};
+
+// ---------------- TEMA 2 · FRACCIONES ALGEBRAICAS ----------------
+G.frac_simplify = () => {
+  let c, rN, rD, kN, kD;
+  for (;;) {
+    c = R.nz(-4, 4); rN = [R.nz(-4, 4)]; rD = [R.nz(-4, 4)]; if (R.chance(0.5)) rN.push(R.int(-4, 4)); if (R.chance(0.4)) rD.push(R.int(-4, 4));
+    if (rN.some(r => rD.includes(r) || r === c) || rD.includes(c)) continue; break;
+  }
+  kN = R.pick([1, 1, 2, 3]); kD = R.pick([1, 1, 2]); if (kN === kD && kN > 1) kD = 1;
+  const num = P.fromRoots([c].concat(rN), kN), den = P.fromRoots([c].concat(rD), kD);
+  const g = gcd(kN, kD); const a = kN / g, bb = kD / g;
+  const fac = (k, rs) => (k === 1 ? '' : k) + rs.map(r => P.lin(r)).join('');
+  const simpN = fac(a, rN) || '1', simpD = fac(bb, rD);
+  const ansTex = '\\frac{' + simpN + '}{' + simpD + '}';
+  const f = x => P.ev(num, x) / P.ev(den, x);
+  return {
+    statement: 'Simplifica la fracción algebraica: $$\\frac{' + P.tex(num) + '}{' + P.tex(den) + '}$$',
+    fields: [{ id: 'x', label: 'Fracción simplificada', kind: 'expr', f, cancel: [c], ansTex, placeholder: 'Ej.: (x-1)/(2(x+3))' }],
+    steps: [
+      { q: 'Factoriza el <strong>numerador</strong> $' + P.tex(num) + '$', field: { kind: 'factor', poly: num, ansTex: fac(kN, [c].concat(rN)) }, hint: 'Busca sus raíces (fórmula de 2º grado o Ruffini).' },
+      { q: 'Factoriza el <strong>denominador</strong> $' + P.tex(den) + '$', field: { kind: 'factor', poly: den, ansTex: fac(kD, [c].concat(rD)) } },
+      { q: 'Tacha el factor común y escribe la fracción simplificada:', field: { kind: 'expr', f, cancel: [c], ansTex }, hint: 'Solo se tachan <strong>factores</strong> (cosas que multiplican), nunca sumandos.' }
+    ],
+    solution: '<p>Factorizamos numerador y denominador:</p><p>$$\\frac{' + P.tex(num) + '}{' + P.tex(den) + '} = \\frac{' + fac(kN, [c].concat(rN)) + '}{' + fac(kD, [c].concat(rD)) + '} = ' + ansTex + '$$</p><p>Hemos simplificado el factor común $' + P.lin(c) + '$' + (g > 1 ? ' y el número ' + g : '') + '.</p>',
+    diagnose() { return []; }
+  };
+};
+
+G.frac_sum = () => {
+  const a = R.int(1, 4), A = R.nz(-4, 4), B = R.nz(-4, 4), C = R.nz(-4, 4);
+  let D = R.int(-6, 6); const cancel = R.chance(0.6);
+  if (cancel) D = (A + B - C) * a + (A - B) * a;
+  const N = [A * a - B * a - D, A + B - C]; // numerador N(x)
+  const den = [-a * a, 0, 1];
+  const f = x => P.ev(N, x) / P.ev(den, x);
+  let ansTex; const Nt = P.trim(N);
+  if (Nt.length === 1 && Nt[0] === 0) ansTex = '0';
+  else if (cancel && Nt.length === 2) ansTex = '\\frac{' + Nt[1] + '}{x + ' + a + '}';
+  else ansTex = '\\frac{' + P.tex(Nt) + '}{x^2 - ' + a * a + '}';
+  const cw = cancel ? [a] : [];
+  const wrongN = [A * a - B * a + D, A + B + C];
+  return {
+    statement: 'Opera y simplifica: $$\\frac{' + A + '}{x - ' + a + '} ' + (B < 0 ? '-' : '+') + ' \\frac{' + Math.abs(B) + '}{x + ' + a + '} - \\frac{' + linTex(C, D) + '}{x^2 - ' + a * a + '}$$',
+    fields: [{ id: 'x', label: 'Resultado', kind: 'expr', f, cancel: cw, ansTex }],
+    steps: [
+      { q: 'Mínimo común múltiplo de los denominadores:', field: { kind: 'expr', f: x => x * x - a * a, ansTex: 'x^2 - ' + a * a }, hint: '$x^2 - ' + a * a + ' = (x-' + a + ')(x+' + a + ')$ (suma por diferencia).' },
+      { q: 'Numerador común (antes de simplificar), ya operado:', field: { kind: 'expr', f: x => P.ev(N, x), ansTex: P.tex(Nt) }, hint: '$' + A + '(x+' + a + ') ' + (B < 0 ? '-' : '+') + ' ' + Math.abs(B) + '(x-' + a + ') - (' + linTex(C, D) + ')$. El menos delante del paréntesis cambia el signo de <strong>los dos</strong> términos.' },
+      { q: 'Resultado final simplificado:', field: { kind: 'expr', f, cancel: cw, ansTex }, hint: cancel ? 'El numerador tiene el factor $(x-' + a + ')$: sácalo y simplifica.' : 'Comprueba si el numerador comparte algún factor con el denominador.' }
+    ],
+    solution: '<p>El m.c.m. es $x^2-' + a * a + ' = (x-' + a + ')(x+' + a + ')$:</p><p>$$\\frac{' + A + '(x+' + a + ') ' + (B < 0 ? '-' : '+') + ' ' + Math.abs(B) + '(x-' + a + ') - (' + linTex(C, D) + ')}{(x-' + a + ')(x+' + a + ')} = \\frac{' + P.tex(Nt) + '}{(x-' + a + ')(x+' + a + ')}' + (cancel ? ' = ' + ansTex : '') + '$$</p>',
+    diagnose(v) { const n = []; try { const g = x => P.ev(wrongN, x) / P.ev(den, x); if ([1.3, 2.7, -0.6].every(x => close(evalAst(v.xAst, { x }), g(x), 1e-6))) n.push('Fallo de signos con la última fracción: el $-$ delante afecta a todo el numerador, $-(' + linTex(C, D) + ') = ' + linTex(-C, -D) + '$.'); } catch (e) { } return n; }
+  };
+};
+
+G.frac_ops = () => {
+  let r1, r2, s, u;
+  for (;;) { r1 = R.nz(-3, 3); r2 = R.nz(-3, 3); s = R.nz(-3, 3); u = R.nz(-3, 3); const all = [r1, r2, s, u]; if (new Set(all).size === 4) break; }
+  const m = R.chance(0.5) ? -(r1 + u) : R.nz(-4, 4);
+  const N1 = P.fromRoots([r1, r2]), D1 = P.fromRoots([s]), N2 = P.fromRoots([0, r2]), D2 = P.fromRoots([0, s, u]);
+  const divRes = P.fromRoots([r1, u]); const Pp = [0, m, 1];
+  const res = P.add(divRes, P.scale(Pp, -1));
+  const f = x => P.ev(res, x);
+  const ansTex = P.tex(res);
+  const wMul = x => P.ev(N1, x) / P.ev(D1, x) * P.ev(N2, x) / P.ev(D2, x) - P.ev(Pp, x);
+  const wSign = x => P.ev(divRes, x) - x * x + m * x;
+  const wNoSub = x => P.ev(divRes, x);
+  return {
+    statement: 'Opera y simplifica: $$\\left(\\frac{' + P.tex(N1) + '}{' + P.tex(D1) + '} : \\frac{' + P.tex(N2) + '}{' + P.tex(D2) + '}\\right) - (' + P.tex(Pp) + ')$$',
+    fields: [{ id: 'x', label: 'Resultado', kind: 'expr', f, ansTex }],
+    steps: [
+      { q: 'Factoriza el denominador $' + P.tex(D2) + '$:', field: { kind: 'factor', poly: D2, ansTex: 'x' + P.lin(s) + P.lin(u) }, hint: 'Saca factor común $x$ y luego resuelve la ecuación de 2º grado que queda.' },
+      { q: 'Haz la división (multiplica por la inversa) y simplifica. ¿Qué queda?', field: { kind: 'expr', f: x => P.ev(divRes, x), ansTex: P.lin(r1) + P.lin(u) + ' = ' + P.tex(divRes) }, hint: '$\\frac{A}{B}:\\frac{C}{D} = \\frac{A\\cdot D}{B\\cdot C}$. Factoriza todo: $' + P.tex(N1) + ' = ' + P.lin(r1) + P.lin(r2) + '$, $' + P.tex(N2) + ' = x' + P.lin(r2) + '$.' },
+      { q: 'Ahora resta $(' + P.tex(Pp) + ')$:', field: { kind: 'expr', f, ansTex }, hint: 'Quita el paréntesis cambiando el signo de todos sus términos.' }
+    ],
+    solution: '<p>Dividir es multiplicar por la inversa. Factorizamos todo:</p><p>$$\\frac{' + P.lin(r1) + P.lin(r2) + '}{' + P.lin(s) + '}\\cdot\\frac{x' + P.lin(s) + P.lin(u) + '}{x' + P.lin(r2) + '} = ' + P.lin(r1) + P.lin(u) + ' = ' + P.tex(divRes) + '$$</p><p>Restamos el polinomio:</p><p>$$' + P.tex(divRes) + ' - (' + P.tex(Pp) + ') = ' + P.tex(divRes) + ' ' + P.tex(P.scale(Pp, -1)).replace(/^(?!-)/, '+ ') + ' = \\mathbf{' + ansTex + '}$$</p>',
+    diagnose(v) {
+      const n = []; const same = g => { try { return [1.37, 2.71, -0.61, 3.3].every(x => close(evalAst(v.xAst, { x }), g(x), 1e-6)); } catch (e) { return false; } };
+      if (same(wMul)) n.push('Has <strong>multiplicado</strong> las fracciones en vez de dividir. Para dividir se multiplica por la fracción inversa: $\\frac{A}{B}:\\frac{C}{D} = \\frac{A\\cdot D}{B\\cdot C}$.');
+      else if (same(wSign)) n.push('Fallo al restar el paréntesis: $-(' + P.tex(Pp) + ')$ cambia el signo de <strong>todos</strong> los términos.');
+      else if (same(wNoSub)) n.push('La división está bien hecha, pero se te ha olvidado restar $(' + P.tex(Pp) + ')$.');
+      return n;
+    }
+  };
+};
+
+// ---------------- TEMA 2 · ECUACIONES ----------------
+G.eq_bicuad = () => {
+  const sq = [1, 4, 9, 16, 25]; const t1 = R.pick(sq); let t2 = R.chance(0.3) ? -R.pick([1, 4, 9]) : R.pick(sq.filter(x => x !== t1));
+  const S = t1 + t2, Pr = t1 * t2;
+  const sols = []; [t1, t2].forEach(t => { if (t > 0) { sols.push(Math.sqrt(t), -Math.sqrt(t)); } });
+  const ex = uniq(sols);
+  return {
+    statement: 'Resuelve la ecuación bicuadrada: $$' + P.tex([Pr, 0, -S, 0, 1]) + ' = 0$$',
+    fields: [{ id: 'x', label: 'Soluciones', kind: 'set', exp: ex }],
+    steps: [
+      { q: 'Haz el cambio $t = x^2$. ¿Cuáles son las soluciones en $t$?', field: { kind: 'set', exp: uniq([t1, t2]) }, hint: 'Queda $' + P.tex([Pr, -S, 1], 't') + ' = 0$: aplica la fórmula de 2º grado.' },
+      { q: 'Deshaz el cambio: $x = \\pm\\sqrt{t}$ (solo si $t \\ge 0$). Soluciones en $x$:', field: { kind: 'set', exp: ex }, hint: 'Cada $t>0$ da dos soluciones: $+\\sqrt t$ y $-\\sqrt t$. Una $t$ negativa no da ninguna.' }
+    ],
+    solution: '<p>Con $t=x^2$: $' + P.tex([Pr, -S, 1], 't') + ' = 0 \\Rightarrow t = ' + t1 + ',\\ t = ' + t2 + '$.</p><p>' + [t1, t2].map(t => t > 0 ? '$x^2=' + t + ' \\Rightarrow x = \\pm' + Math.sqrt(t) + '$' : '$x^2 = ' + t + '$ no tiene solución real').join('; ') + '.</p><p>Soluciones: $x = ' + setTex(ex) + '$</p>',
+    diagnose(v) { const n = []; if (sameSet(v.x, [t1, t2].filter(t => t > 0)) || sameSet(v.x, [t1, t2])) n.push('Esas son las soluciones en $t$. Falta deshacer el cambio: $x = \\pm\\sqrt{t}$.'); else if (sameSet(v.x, ex.filter(x => x > 0))) n.push('Te faltan las soluciones negativas: $x^2 = t$ da $x = +\\sqrt t$ y $x = -\\sqrt t$.'); return n; }
+  };
+};
+
+G.eq_exp = () => {
+  const kind = R.pick(['cv', 'cv', 'fc', 'base']);
+  const b = R.pick([2, 3, 5, 2, 3]);
+  if (kind === 'cv') {
+    const m1 = R.int(1, 3); let m2 = R.int(1, 3); const neg = R.chance(0.3);
+    const t1 = Math.pow(b, m1), t2 = neg ? -Math.pow(b, m2) : Math.pow(b, m2);
+    const S = t1 + t2, Pr = t1 * t2, k = S / b; if (k === 0) return G.eq_exp();
+    const first = R.chance(0.5) ? (b * b) + '^{x}' : b + '^{2x}';
+    const eq = first + (k > 0 ? ' - ' : ' + ') + (Math.abs(k) === 1 ? '' : Math.abs(k) + '\\cdot ') + b + '^{x+1}' + sgnTerm(Pr) + ' = 0';
+    const xs = uniq([m1].concat(neg ? [] : [m2]));
+    return {
+      statement: 'Resuelve la ecuación exponencial: $$' + eq + '$$',
+      fields: [{ id: 'x', label: 'Solución(es)', kind: 'set', exp: xs }],
+      steps: [
+        { q: 'Escribe todo con base ' + b + ' y haz $t = ' + b + '^x$. ¿Qué soluciones tiene la ecuación en $t$?', field: { kind: 'set', exp: uniq([t1, t2]) }, hint: '$' + first + ' = (' + b + '^x)^2 = t^2$ y $' + b + '^{x+1} = ' + b + '\\cdot ' + b + '^x = ' + b + 't$. Queda $' + P.tex([Pr, -S, 1], 't') + ' = 0$.' },
+        { q: 'Deshaz el cambio $' + b + '^x = t$. Soluciones en $x$:', field: { kind: 'set', exp: xs }, hint: '$' + b + '^x$ siempre es positivo: una $t$ negativa no da solución.' }
+      ],
+      solution: '<p>$' + first + ' = (' + b + '^x)^2$ y $' + b + '^{x+1} = ' + b + '\\cdot ' + b + '^x$. Con $t = ' + b + '^x$:</p><p>$$t^2 ' + (k > 0 ? '-' : '+') + ' ' + Math.abs(S) + 't ' + sgnTerm(Pr).trim().replace(/^(\d)/, '+ $1') + ' = 0 \\Rightarrow t = ' + uniq([t1, t2]).join(',\\ t = ') + '$$</p><p>' + uniq([t1, t2]).map(t => t > 0 ? '$' + b + '^x = ' + t + ' = ' + b + '^{' + Math.round(Math.log(t) / Math.log(b)) + '} \\Rightarrow x = ' + Math.round(Math.log(t) / Math.log(b)) + '$' : '$' + b + '^x = ' + t + '$ no tiene solución (una potencia de base positiva nunca es negativa)').join('; ') + '.</p><p>Solución: $x = ' + setTex(xs) + '$</p>',
+      diagnose(v) { const n = []; if (v.x.some(x => close(x, t1) || close(x, t2)) && !v.x.every(x => xs.some(s => close(s, x)))) n.push('Has dado los valores de $t$. Falta deshacer el cambio: si $t = ' + Math.abs(t1) + '$, entonces $' + b + '^x = ' + Math.abs(t1) + '$ y $x = ' + m1 + '$.'); if (!neg && b !== 2 && v.x.length === 1 && xs.length === 2) n.push('Hay dos valores de $t$ y cada uno da una solución en $x$.'); return n; }
+    };
+  }
+  if (kind === 'fc') {
+    const offs = R.pick([[0, 1], [0, 2], [1, 2], [0, 1, 2], [-1, 1], [-1, 0]]);
+    const coefs = offs.map(() => R.pick([1, 1, 1, 2, 3]));
+    const x0 = R.int(1, 3) + (offs.includes(-1) ? 1 : 0);
+    const minO = Math.min(...offs);
+    const sumQ = offs.reduce((s, o, i) => s.add(new Q(coefs[i]).mul(o >= 0 ? new Q(Math.pow(b, o)) : new Q(1, Math.pow(b, -o)))), new Q(0));
+    const D = sumQ.mul(Math.pow(b, x0)); if (!D.isInt()) return G.eq_exp();
+    const term = (o, c) => (c === 1 ? '' : c + '\\cdot ') + b + '^{' + (o === 0 ? 'x' : 'x' + (o > 0 ? '+' : '') + o) + '}';
+    const eq = offs.map((o, i) => term(o, coefs[i])).join(' + ') + ' = ' + D.n;
+    return {
+      statement: 'Resuelve la ecuación exponencial: $$' + eq + '$$',
+      fields: [{ id: 'x', label: '$x =$', kind: 'num', exp: x0 }],
+      steps: [
+        { q: 'Saca factor común $' + b + '^x$. ¿Por qué número queda multiplicado?', field: { kind: 'num', exp: sumQ.v, ansTex: sumQ.tex() }, hint: '$' + b + '^{x+n} = ' + b + '^n\\cdot ' + b + '^x$ y $' + b + '^{x-1} = \\frac{' + b + '^x}{' + b + '}$.' },
+        { q: '¿Cuánto vale $' + b + '^x$?', field: { kind: 'num', exp: Math.pow(b, x0) }, hint: 'Divide ' + D.n + ' entre $' + sumQ.tex() + '$.' },
+        { q: '¿Cuánto vale $x$?', field: { kind: 'num', exp: x0 } }
+      ],
+      solution: '<p>Sacamos factor común $' + b + '^x$:</p><p>$$' + b + '^x\\left(' + offs.map((o, i) => (coefs[i] === 1 ? '' : coefs[i] + '\\cdot ') + (o >= 0 ? Math.pow(b, o) : '\\frac{1}{' + Math.pow(b, -o) + '}')).join(' + ') + '\\right) = ' + D.n + ' \\Rightarrow ' + b + '^x\\cdot ' + sumQ.tex() + ' = ' + D.n + ' \\Rightarrow ' + b + '^x = ' + Math.pow(b, x0) + ' = ' + b + '^{' + x0 + '}$$</p><p>Solución: $x = ' + x0 + '$</p>',
+      diagnose(v) { const n = []; if (close(v.x, Math.pow(b, x0))) n.push('Ese es el valor de $' + b + '^x$, no de $x$. Escríbelo como potencia de ' + b + '.'); return n; }
+    };
+  }
+  // misma base
+  const pc = R.nz(-3, 3), qc = R.int(-3, 4); const e = R.pick([-2, -1, 2, 3, 4, 1 / 2, -1 / 2, 3 / 2]);
+  const Ntex = Number.isInteger(e) ? (e >= 0 ? String(Math.pow(b, e)) : '\\frac{1}{' + Math.pow(b, -e) + '}') : e === 0.5 ? '\\sqrt{' + b + '}' : e === -0.5 ? '\\frac{1}{\\sqrt{' + b + '}}' : b + '\\sqrt{' + b + '}';
+  const x0 = (e - qc) / pc; const eT = numTex(e);
+  return {
+    statement: 'Resuelve: $$' + b + '^{' + linTex(pc, qc) + '} = ' + Ntex + '$$',
+    fields: [{ id: 'x', label: '$x =$', kind: 'num', exp: x0, ansTex: numTex(x0) }],
+    steps: [
+      { q: 'Escribe $' + Ntex + '$ como potencia de ' + b + '. ¿Qué exponente tiene?', field: { kind: 'num', exp: e, ansTex: eT }, hint: '$\\frac{1}{b^n} = b^{-n}$ y $\\sqrt b = b^{1/2}$.' },
+      { q: 'Iguala los exponentes y despeja $x$:', field: { kind: 'num', exp: x0, ansTex: numTex(x0) }, hint: '$' + linTex(pc, qc) + ' = ' + eT + '$' }
+    ],
+    solution: '<p>$' + Ntex + ' = ' + b + '^{' + eT + '}$, así que $' + b + '^{' + linTex(pc, qc) + '} = ' + b + '^{' + eT + '}$.</p><p>Igualamos exponentes: $' + linTex(pc, qc) + ' = ' + eT + ' \\Rightarrow x = ' + numTex(x0) + '$</p>',
+    diagnose(v) { const n = []; if (close(v.x, e)) n.push('Ese es el exponente de ' + b + ' en el segundo miembro; ahora iguala $' + linTex(pc, qc) + '$ a ese valor y despeja.'); return n; }
+  };
+};
+
+G.eq_rad = () => {
+  const two = R.chance(0.6);
+  if (two) {
+    for (let tries = 0; tries < 100; tries++) {
+      const a = R.int(1, 5), c = R.int(1, 6); if (a === c) continue;
+      const x0 = R.int(1, 6), s1 = R.int(1, 4), s2 = R.int(1, 5);
+      const b = s1 * s1 - a * x0, d = s2 * s2 - c * x0, k = s1 + s2;
+      const al = c - a, be = k * k + d - b;
+      let cands;
+      const A2 = al * al, B2 = 2 * al * be - 4 * k * k * c, C2 = be * be - 4 * k * k * d;
+      const disc = B2 * B2 - 4 * A2 * C2; if (disc < 0) continue;
+      cands = uniq([(-B2 + Math.sqrt(disc)) / (2 * A2), (-B2 - Math.sqrt(disc)) / (2 * A2)]);
+      if (!cands.every(x => toFrac(x, 100))) continue;
+      const g = x => Math.sqrt(a * x + b) + Math.sqrt(c * x + d);
+      const valid = cands.filter(x => a * x + b >= -1e-9 && c * x + d >= -1e-9 && close(g(x), k, 1e-9));
+      const fake = cands.filter(x => !valid.some(y => close(x, y)));
+      if (!valid.length) continue;
+      const rt = (p, q) => '\\sqrt{' + linTex(p, q) + '}';
+      const chk = cands.map(x => { const ok = valid.some(y => close(x, y)); const v1 = a * x + b, v2 = c * x + d; return '<li>$x = ' + numTex(x) + '$: ' + (v1 < 0 || v2 < 0 ? 'una raíz queda negativa → <strong>no vale</strong>' : '$\\sqrt{' + numTex(v1) + '} + \\sqrt{' + numTex(v2) + '} = ' + numTex(g(x)) + '$ ' + (ok ? '✓ <strong>vale</strong>' : '$\\ne ' + k + '$ → <strong>no vale</strong>')) + '</li>'; }).join('');
+      return {
+        statement: 'Resuelve la ecuación irracional: $$' + rt(a, b) + ' + ' + rt(c, d) + ' = ' + k + '$$',
+        fields: [{ id: 'x', label: 'Solución(es)', kind: 'set', exp: valid }],
+        steps: [
+          { q: 'Aísla una raíz, eleva al cuadrado, vuelve a aislar la raíz que queda y eleva otra vez. ¿Qué soluciones <em>candidatas</em> te salen?', field: { kind: 'set', exp: cands }, hint: '$' + rt(a, b) + ' = ' + k + ' - ' + rt(c, d) + '$. Al elevar: $' + linTex(a, b) + ' = ' + k * k + ' - ' + 2 * k + rt(c, d) + ' + ' + linTex(c, d) + '$. Aísla $' + 2 * k + rt(c, d) + '$ y vuelve a elevar.' },
+          { q: 'Comprueba cada candidata en la ecuación <strong>original</strong>. ¿Cuáles son solución de verdad?', field: { kind: 'set', exp: valid }, hint: 'Elevar al cuadrado puede añadir soluciones falsas. Sustituye y mira si da ' + k + '.' }
+        ],
+        solution: '<p>Aislamos y elevamos al cuadrado:</p><p>$$' + rt(a, b) + ' = ' + k + ' - ' + rt(c, d) + ' \\;\\Rightarrow\\; ' + linTex(a, b) + ' = ' + k * k + ' - ' + 2 * k + rt(c, d) + ' + ' + linTex(c, d) + '$$</p><p>$$' + 2 * k + rt(c, d) + ' = ' + linTex(al, be) + ' \\;\\Rightarrow\\; ' + 4 * k * k + '(' + linTex(c, d) + ') = (' + linTex(al, be) + ')^2$$</p><p>$$' + P.tex([C2, B2, A2]) + ' = 0 \\;\\Rightarrow\\; x = ' + cands.map(numTex).join(',\\ x = ') + '$$</p><p>Comprobación en la ecuación original:</p><ul>' + chk + '</ul><p>Solución: $x = ' + setTex(valid) + '$</p>',
+        diagnose(v) { const n = []; v.x.filter(x => fake.some(f => close(f, x))).forEach(x => n.push('$x = ' + numTex(x) + '$ aparece al elevar al cuadrado, pero <strong>no cumple la ecuación original</strong>: $\\sqrt{' + numTex(a * x + b) + '} + \\sqrt{' + numTex(c * x + d) + '} = ' + numTex(g(x)) + ' \\ne ' + k + '$. Hay que comprobar siempre.')); return n; }
+      };
+    }
+  }
+  for (;;) {
+    const x0 = R.int(-2, 6), c = R.int(-3, 3), a = R.int(1, 6); if (x0 + c < 0) continue;
+    const b = (x0 + c) ** 2 - a * x0; const x1 = (a - 2 * c) - x0;
+    const cands = uniq([x0, x1]); const valid = cands.filter(x => x + c >= 0 && a * x + b >= 0); const fake = cands.filter(x => !valid.includes(x));
+    const lhs = '\\sqrt{' + linTex(a, b) + '}', rhs = linTex(1, c);
+    return {
+      statement: 'Resuelve la ecuación irracional: $$' + lhs + ' = ' + rhs + '$$',
+      fields: [{ id: 'x', label: 'Solución(es)', kind: 'set', exp: valid }],
+      steps: [
+        { q: 'Eleva al cuadrado los dos miembros y resuelve. ¿Qué soluciones candidatas salen?', field: { kind: 'set', exp: cands }, hint: '$(' + rhs + ')^2 = ' + P.tex([c * c, 2 * c, 1]) + '$ (cuadrado de un binomio, no olvides el doble producto). Queda $' + P.tex([c * c - b, 2 * c - a, 1]) + ' = 0$.' },
+        { q: 'Comprueba en la ecuación original. ¿Cuáles valen?', field: { kind: 'set', exp: valid }, hint: 'Una raíz cuadrada nunca da negativo: el segundo miembro $' + rhs + '$ tiene que salir $\\ge 0$.' }
+      ],
+      solution: '<p>Elevamos al cuadrado: $' + linTex(a, b) + ' = ' + P.tex([c * c, 2 * c, 1]) + ' \\Rightarrow ' + P.tex([c * c - b, 2 * c - a, 1]) + ' = 0 \\Rightarrow x = ' + cands.join(',\\ x = ') + '$.</p><ul>' + cands.map(x => '<li>$x=' + x + '$: $\\sqrt{' + (a * x + b) + '} = ' + Math.sqrt(Math.max(0, a * x + b)) + '$ y $' + rhs.replace('x', '(' + x + ')') + ' = ' + (x + c) + '$ → ' + (valid.includes(x) ? '<strong>vale</strong>' : '<strong>no vale</strong>') + '</li>').join('') + '</ul><p>Solución: $x = ' + setTex(valid) + '$</p>',
+      diagnose(v) { const n = []; v.x.filter(x => fake.some(f => close(f, x))).forEach(x => n.push('$x = ' + x + '$ sale al elevar al cuadrado, pero no vale: el primer miembro da $' + Math.sqrt(Math.max(0, a * x + b)) + '$ y el segundo $' + (x + c) + '$. Comprueba siempre en la ecuación original.')); return n; }
+    };
+  }
+};
+
+G.eq_log = () => {
+  const kind = R.pick(['ratio', 'sum', 'sum', 'pow']);
+  if (kind === 'ratio') {
+    const x0 = R.int(2, 5), qv = R.int(1, x0 * x0 - 1), pv = R.int(1, 15);
+    const rat = new Q(x0 * x0 + pv, x0 * x0 - qv); if (rat.v === 1) return G.eq_log();
+    const sols = [x0, -x0];
+    return {
+      statement: 'Resuelve la ecuación logarítmica: $$\\log(x^2 + ' + pv + ') - \\log(x^2 - ' + qv + ') = \\log ' + (rat.isInt() ? rat.n : '\\left(' + rat.tex() + '\\right)') + '$$',
+      fields: [{ id: 'x', label: 'Solución(es)', kind: 'set', exp: sols }],
+      steps: [
+        { q: 'Junta los logaritmos ($\\log A - \\log B = \\log\\frac AB$), iguala argumentos y despeja $x^2$. ¿Cuánto vale $x^2$?', field: { kind: 'num', exp: x0 * x0 }, hint: '$\\frac{x^2+' + pv + '}{x^2-' + qv + '} = ' + rat.tex() + '$. Multiplica en cruz.' },
+        { q: 'Soluciones en $x$ (comprueba que los argumentos quedan positivos):', field: { kind: 'set', exp: sols }, hint: '$x^2 = ' + x0 * x0 + '$ tiene dos soluciones.' }
+      ],
+      solution: '<p>$$\\log\\frac{x^2+' + pv + '}{x^2-' + qv + '} = \\log ' + rat.tex() + ' \\Rightarrow ' + rat.d + '(x^2+' + pv + ') = ' + rat.n + '(x^2-' + qv + ')$$</p><p>$$' + (rat.n - rat.d) + 'x^2 = ' + (rat.d * pv + rat.n * qv) + ' \\Rightarrow x^2 = ' + x0 * x0 + ' \\Rightarrow x = \\pm ' + x0 + '$$</p><p>Comprobación: para $x=\\pm' + x0 + '$, $x^2+' + pv + ' = ' + (x0 * x0 + pv) + ' > 0$ y $x^2 - ' + qv + ' = ' + (x0 * x0 - qv) + ' > 0$. Valen las dos.</p><p>Solución: $x = ' + x0 + ',\\ x = -' + x0 + '$</p>',
+      diagnose(v) { const n = []; if (v.x.length === 1 && close(v.x[0], x0)) n.push('Te falta $x = -' + x0 + '$. Como $x$ aparece al cuadrado, el negativo también hace los argumentos positivos.'); return n; }
+    };
+  }
+  if (kind === 'sum') {
+    for (;;) {
+      const x0 = R.int(1, 8), a = R.int(-x0 + 1, 6), b = R.int(-x0 + 1, 8); if (a === b) continue;
+      const C = (x0 + a) * (x0 + b); const x1 = -(a + b) - x0;
+      const rhs = C === 10 ? '1' : C === 100 ? '2' : '\\log ' + C;
+      return {
+        statement: 'Resuelve la ecuación logarítmica: $$\\log(' + linTex(1, a) + ') + \\log(' + linTex(1, b) + ') = ' + rhs + '$$',
+        fields: [{ id: 'x', label: 'Solución(es)', kind: 'set', exp: [x0] }],
+        steps: [
+          { q: 'Junta los logaritmos e iguala argumentos. ¿Qué candidatas salen de la ecuación de 2º grado?', field: { kind: 'set', exp: uniq([x0, x1]) }, hint: '$\\log A + \\log B = \\log(AB)$' + (C === 10 || C === 100 ? ' y $' + rhs + ' = \\log ' + C + '$' : '') + '. Queda $(' + linTex(1, a) + ')(' + linTex(1, b) + ') = ' + C + '$.' },
+          { q: 'Comprueba: los argumentos de los logaritmos tienen que ser <strong>positivos</strong>. ¿Cuál vale?', field: { kind: 'set', exp: [x0] }, hint: 'Sustituye cada candidata en $' + linTex(1, a) + '$ y $' + linTex(1, b) + '$.' }
+        ],
+        solution: '<p>$$\\log[(' + linTex(1, a) + ')(' + linTex(1, b) + ')] = \\log ' + C + ' \\Rightarrow ' + P.tex([a * b - C, a + b, 1]) + ' = 0 \\Rightarrow x = ' + uniq([x0, x1]).join(',\\ x = ') + '$$</p><p>$x = ' + x1 + '$ hace $' + linTex(1, Math.min(a, b)) + ' = ' + (x1 + Math.min(a, b)) + ' < 0$: no existe el logaritmo de un número negativo, se descarta.</p><p>Solución: $x = ' + x0 + '$</p>',
+        diagnose(v) { const n = []; if (v.x.some(x => close(x, x1))) n.push('$x = ' + x1 + '$ no vale: al sustituir, algún argumento queda negativo y $\\log$ de un negativo no existe.'); return n; }
+      };
+    }
+  }
+  const pairs = []; for (let r1 = 2; r1 <= 12; r1++) for (let r2 = r1; r2 <= 12; r2++) { const s = r1 + r2, pr = r1 * r2; if (pr % s === 0 && pr / s < r1) pairs.push([r1, r2, pr / s, s]); }
+  const [r1, r2, a, bb] = R.pick(pairs); const sols = uniq([r1, r2]);
+  return {
+    statement: 'Resuelve la ecuación logarítmica: $$2\\log x - \\log(x - ' + a + ') = \\log ' + bb + '$$',
+    fields: [{ id: 'x', label: 'Solución(es)', kind: 'set', exp: sols }],
+    steps: [
+      { q: 'Usa $2\\log x = \\log x^2$ y $\\log A - \\log B = \\log\\frac AB$; iguala argumentos. Soluciones de la ecuación:', field: { kind: 'set', exp: sols }, hint: '$\\frac{x^2}{x-' + a + '} = ' + bb + ' \\Rightarrow x^2 - ' + bb + 'x + ' + a * bb + ' = 0$' }
+    ],
+    solution: '<p>$$\\log\\frac{x^2}{x-' + a + '} = \\log ' + bb + ' \\Rightarrow x^2 = ' + bb + '(x - ' + a + ') \\Rightarrow ' + P.tex([a * bb, -bb, 1]) + ' = 0 \\Rightarrow x = ' + sols.join(',\\ x = ') + '$$</p><p>Las dos cumplen $x>0$ y $x-' + a + '>0$.</p><p>Solución: $x = ' + setTex(sols) + '$</p>',
+    diagnose() { return []; }
+  };
+};
+
+// ---------------- TEMA 2 · INECUACIONES ----------------
+function linIneqPlan() {
+  for (;;) {
+    const d1 = R.pick([2, 3, 4, 6]), d2 = R.pick([2, 3, 4, 8]), d3 = R.pick([2, 4, 6, 8]);
+    const a1 = R.nz(-4, 4), b2 = R.nz(1, 3), a2 = R.int(-3, 3), e = R.int(-2, 3), a3 = R.int(-5, 5);
+    const rel = R.pick(['<', '<=', '>', '>=']);
+    // (x + a1)/d1 - (b2 x + a2)/d2  REL  e - (x + a3)/d3
+    const A = new Q(1, d1).sub(new Q(b2, d2)).add(new Q(1, d3));
+    const B = new Q(a1, d1).sub(new Q(a2, d2)).sub(e).add(new Q(a3, d3));
+    if (A.n === 0) continue; const r = B.neg().div(A); if (r.d > 6) continue;
+    const L = lcm(lcm(d1, d2), d3);
+    const tex = '\\frac{' + linTex(1, a1) + '}{' + d1 + '} - \\frac{' + linTex(b2, a2) + '}{' + d2 + '} ' + relTex[rel] + ' ' + (e === 0 ? '-' : e + ' - ') + '\\frac{1}{' + d3 + '}' + (a3 === 0 ? 'x' : '(' + linTex(1, a3) + ')');
+    const finalRel = A.v > 0 ? rel : flip[rel];
+    const sol = rayFrom(r.v, finalRel); const wrong = rayFrom(r.v, A.v > 0 ? flip[rel] : rel);
+    const AL = A.mul(L), BL = B.mul(L);
+    const work = '<p>Multiplicamos por el m.c.m. $' + L + '$:</p><p>$$' + (L / d1) + '(' + linTex(1, a1) + ') - ' + (L / d2) + '(' + linTex(b2, a2) + ') ' + relTex[rel] + ' ' + (e === 0 ? '-' : e * L + ' - ') + (L / d3) + '(' + linTex(1, a3) + ')$$</p><p>Agrupando: $' + linTex(AL.n, 0) + ' ' + relTex[rel] + ' ' + BL.neg().tex() + '$' + (A.v < 0 ? '. Al dividir entre $' + AL.n + '$ (negativo) <strong>cambia el sentido</strong>' : '') + ': $x ' + relTex[finalRel] + ' ' + r.tex() + '$.</p>';
+    return { tex, rel, finalRel, r, L, sol, wrong, work, AL, BL };
+  }
+}
+G.ineq_lin = () => {
+  const p = linIneqPlan();
+  return {
+    statement: 'Resuelve la inecuación y expresa la solución como intervalo: $$' + p.tex + '$$',
+    fields: [{ id: 'x', label: 'Solución', kind: 'interval', exp: p.sol }],
+    steps: [
+      { q: 'Mínimo común múltiplo de los denominadores:', field: { kind: 'num', exp: p.L } },
+      { q: 'Quita denominadores, agrupa y despeja. ¿Cuál es el valor frontera?', field: { kind: 'num', exp: p.r.v, ansTex: p.r.tex() }, hint: 'Queda $' + linTex(p.AL.n, 0) + ' ' + relTex[p.rel] + ' ' + p.BL.neg().tex() + '$. Ojo con los signos menos delante de las fracciones: afectan a todo el numerador.' },
+      { q: 'Escribe la solución como intervalo:', field: { kind: 'interval', exp: p.sol }, hint: p.AL.n < 0 ? 'Vas a dividir entre un número <strong>negativo</strong>: el sentido de la desigualdad cambia.' : 'El coeficiente de $x$ es positivo: el sentido se mantiene.' }
+    ],
+    solution: p.work + '<p>Solución: $' + I.tex(p.sol) + '$</p>',
+    diagnose(v) { const n = []; if (I.eq(v.x, p.wrong) || I.sameEnds(v.x, p.wrong)) n.push('Te ha salido la semirrecta contraria. Seguramente has dividido entre $' + p.AL.n + '$' + (p.AL.n < 0 ? ', que es negativo, sin <strong>cambiar el sentido</strong> de la desigualdad.' : '. Revisa los signos al agrupar.')); else if (I.sameEnds(v.x, p.sol)) n.push('El intervalo está bien, pero revisa el extremo: ' + (p.rel.includes('=') ? 'con $\\le$ / $\\ge$ va cerrado, $[\\;]$.' : 'con $<$ / $>$ va abierto, $(\\;)$.') + ' En $\\infty$ siempre abierto.'); return n; }
+  };
+};
+function ratPlan() {
+  const kind = R.pick(['simple', 'quad', 'double', 'three']); const rel = R.pick(['<', '<=', '>', '>=']);
+  let num, den, k = 1, tex;
+  if (kind === 'simple') { const a = R.int(-5, 5); let b; do { b = R.int(-5, 5); } while (b === a); k = R.pick([1, 1, 2, -1]); num = [{ r: a, m: 1 }]; den = [{ r: b, m: 1 }]; tex = '\\frac{' + linTex(k, -k * a) + '}{' + linTex(1, -b) + '}'; }
+  else if (kind === 'quad') { const a = R.int(-5, 3); const b = R.int(a + 1, 6); k = R.pick([1, 1, -1]); num = [{ r: a, m: 1 }, { r: b, m: 1 }]; den = []; tex = P.tex(P.fromRoots([a, b], k)); }
+  else if (kind === 'double') { const a = R.nz(-3, 3); let b; do { b = R.int(-3, 3); } while (b === a); num = [{ r: a, m: 2 }]; den = [{ r: b, m: 1 }]; tex = '\\frac{' + P.tex(P.fromRoots([a, a])) + '}{' + linTex(1, -b) + '}'; }
+  else { const rs = R.shuffle([-4, -3, -2, -1, 0, 1, 2, 3, 4]).slice(0, 3); num = [{ r: rs[0], m: 1 }, { r: rs[1], m: 1 }]; den = [{ r: rs[2], m: 1 }]; tex = '\\frac{' + P.tex(P.fromRoots([rs[0], rs[1]])) + '}{' + linTex(1, -rs[2]) + '}'; }
+  const sol = signSolve(num, den, rel, k);
+  return { num, den, k, rel, tex: tex + ' ' + relTex[rel] + ' 0', sol, kind };
+}
+function ratDiag(v, pl, n) {
+  const sol = pl.sol;
+  if (I.eq(v, sol)) return;
+  const comp = signSolve(pl.num, pl.den, flip[pl.rel], pl.k);
+  if (I.sameEnds(v, comp) && !I.sameEnds(v, sol)) { n.push('Has cogido los tramos con el signo contrario. Haz la tabla de signos: con $' + relTex[pl.rel] + '\\,0$ buscas tramos ' + (pl.rel.startsWith('>') ? 'positivos (+)' : 'negativos (−)') + '.'); return; }
+  pl.den.forEach(f => { if (I.contains(v, f.r)) n.push('$x = ' + f.r + '$ anula el denominador: <strong>nunca</strong> puede estar en la solución (va abierto).'); });
+  if (pl.rel.includes('=')) pl.num.forEach(f => { if (!pl.den.some(d => d.r === f.r) && !I.contains(v, f.r)) n.push('$x = ' + f.r + '$ anula el numerador y la desigualdad es $' + relTex[pl.rel] + '$: hay que incluirlo' + (pl.num.find(g => g.r === f.r).m === 2 ? ' (es una raíz doble, aparece como punto aislado $\\{' + f.r + '\\}$ si no está en ningún tramo)' : '') + '.'); });
+  if (!n.length && I.sameEnds(v, sol)) n.push('Los tramos están bien; revisa qué extremos van abiertos y cuáles cerrados.');
+}
+G.ineq_rat = () => {
+  const pl = ratPlan();
+  return {
+    statement: 'Resuelve la inecuación: $$' + pl.tex + '$$',
+    fields: [{ id: 'x', label: 'Solución', kind: 'interval', exp: pl.sol }],
+    steps: [
+      { q: 'Raíces del numerador (sepáralas con ;):', field: { kind: 'set', exp: uniq(pl.num.map(f => f.r)) } },
+      ...(pl.den.length ? [{ q: 'Raíces del denominador:', field: { kind: 'set', exp: pl.den.map(f => f.r) } }] : []),
+      { q: 'Haz la tabla de signos con esos puntos y escribe la solución:', field: { kind: 'interval', exp: pl.sol }, hint: 'Elige un número de cada tramo y mira el signo de cada factor. Las raíces del denominador siempre van abiertas.' }
+    ],
+    solution: '<p>Puntos críticos: ' + uniq(pl.num.map(f => f.r).concat(pl.den.map(f => f.r))).map(r => '$' + r + '$').join(', ') + '. Tabla de signos:</p>' + signTableHTML(pl.num, pl.den, pl.k) + '<p>Buscamos ' + (pl.rel.startsWith('>') ? 'positivos' : 'negativos') + (pl.rel.includes('=') ? ' o cero (incluimos las raíces del numerador)' : '') + (pl.den.length ? '; las raíces del denominador nunca se incluyen' : '') + '.</p><p>Solución: $' + I.tex(pl.sol) + '$</p>',
+    diagnose(v) { const n = []; ratDiag(v.x, pl, n); return n.slice(0, 2); }
+  };
+};
+G.sys_ineq = () => {
+  const L = linIneqPlan(); let Rp; do { Rp = ratPlan(); } while (Rp.kind === 'quad' && R.chance(0.5));
+  const sol = I.inter(L.sol, Rp.sol);
+  return {
+    statement: 'Resuelve el sistema de inecuaciones: $$\\begin{cases} ' + L.tex + ' \\\\[6pt] ' + Rp.tex + ' \\end{cases}$$',
+    fields: [{ id: 'x', label: 'Solución del sistema', kind: 'interval', exp: sol, placeholder: 'Ej.: (-∞, 2] ∪ {5}   o   ∅' }],
+    steps: [
+      { q: 'Solución de la <strong>primera</strong> inecuación:', field: { kind: 'interval', exp: L.sol }, hint: 'Quita denominadores con el m.c.m. ($' + L.L + '$) y despeja. Si divides entre negativo, cambia el sentido.' },
+      { q: 'Solución de la <strong>segunda</strong> inecuación:', field: { kind: 'interval', exp: Rp.sol }, hint: 'Tabla de signos con las raíces de numerador y denominador.' },
+      { q: 'La solución del sistema es la <strong>intersección</strong> (lo común a las dos):', field: { kind: 'interval', exp: sol }, hint: 'Dibuja las dos soluciones sobre la misma recta y quédate con lo que se solapa. Si no se solapan, escribe ∅.' }
+    ],
+    solution: '<p><strong>Primera inecuación.</strong></p>' + L.work + '<p>$S_1 = ' + I.tex(L.sol) + '$</p><p><strong>Segunda inecuación.</strong> Tabla de signos:</p>' + signTableHTML(Rp.num, Rp.den, Rp.k) + '<p>$S_2 = ' + I.tex(Rp.sol) + '$</p><p><strong>Sistema:</strong> $S = S_1 \\cap S_2 = ' + I.tex(sol) + '$' + (sol.length ? '' : ' (no hay valores comunes: el sistema no tiene solución)') + '.</p>',
+    diagnose(v) {
+      const n = []; const x = v.x;
+      if (I.eq(x, L.sol) && !I.eq(sol, L.sol)) n.push('Esa es solo la solución de la <strong>primera</strong> inecuación. Falta intersecarla con la de la segunda.');
+      else if (I.eq(x, Rp.sol) && !I.eq(sol, Rp.sol)) n.push('Esa es solo la solución de la <strong>segunda</strong> inecuación. Falta intersecarla con la de la primera.');
+      else if (I.eq(x, I.union(L.sol, Rp.sol)) && !I.eq(sol, I.union(L.sol, Rp.sol))) n.push('Has hecho la <strong>unión</strong>. En un sistema las dos condiciones se cumplen a la vez: es la <strong>intersección</strong>.');
+      else {
+        const altL = I.inter(L.wrong, Rp.sol); if (I.eq(x, altL)) n.push('La primera inecuación está mal: al dividir entre un número negativo hay que cambiar el sentido de la desigualdad.');
+        else { const sub = []; ratDiag(I.inter(x, I.all()), Rp, sub); if (sub.length && !I.eq(I.inter(x, L.sol), sol)) n.push('Revisa la segunda inecuación. ' + sub[0]); }
+      }
+      return n;
+    }
+  };
+};
+G.ineq_2var = () => {
+  for (;;) {
+    const mk = () => { const a = R.int(-3, 3), b = R.int(-3, 3); if (a === 0 && b === 0) return null; return { a, b, c: R.int(-6, 6), rel: R.pick(['<=', '>=', '<', '>']) }; };
+    const L1 = mk(), L2 = mk(); if (!L1 || !L2 || L1.a * L2.b - L1.b * L2.a === 0) continue;
+    const sat = (L, x, y) => { const v = L.a * x + L.b * y - L.c; return L.rel === '<' ? v < 0 : L.rel === '<=' ? v <= 0 : L.rel === '>' ? v > 0 : v >= 0; };
+    const cands = []; for (let i = 0; i < 40 && cands.length < 4; i++) { const p = [R.int(-4, 4), R.int(-4, 4)]; if (!cands.some(q => q[0] === p[0] && q[1] === p[1]) && L1.a * p[0] + L1.b * p[1] !== L1.c && L2.a * p[0] + L2.b * p[1] !== L2.c) cands.push(p); }
+    const good = cands.filter(p => sat(L1, ...p) && sat(L2, ...p)); if (!good.length || good.length === 4 || cands.length < 4) continue;
+    const ltx = L => P.tex([0, L.a]).replace(/^0$/, '') + (L.b ? (L.a ? (L.b > 0 ? ' + ' : ' - ') + (Math.abs(L.b) === 1 ? '' : Math.abs(L.b)) + 'y' : (L.b < 0 ? '-' : '') + (Math.abs(L.b) === 1 ? '' : Math.abs(L.b)) + 'y') : '') + ' ' + relTex[L.rel] + ' ' + L.c;
+    const test = (L) => { const [tx, ty] = L.c === 0 ? [1, 1] : [0, 0]; return { pt: [tx, ty], ok: sat(L, tx, ty) }; };
+    const t1 = test(L1), t2 = test(L2);
+    const opts = cands.map(p => ({ v: p.join(','), label: '$(' + p[0] + ',\\ ' + p[1] + ')$' }));
+    const exp = good.map(p => p.join(','));
+    return {
+      statement: 'Dado el sistema de inecuaciones $$\\begin{cases} ' + ltx(L1) + ' \\\\ ' + ltx(L2) + ' \\end{cases}$$ ¿cuáles de estos puntos están en la región solución? Marca todos los que lo sean.',
+      fields: [{ id: 'x', label: 'Puntos solución', kind: 'multi', options: opts, exp }],
+      steps: [
+        { q: '¿El punto $(' + t1.pt.join(',') + ')$ cumple la primera inecuación?', field: { kind: 'choice', options: [{ v: 's', label: 'Sí' }, { v: 'n', label: 'No' }], exp: t1.ok ? 's' : 'n' }, hint: 'Sustituye: $' + L1.a + '\\cdot' + t1.pt[0] + ' + ' + L1.b + '\\cdot ' + t1.pt[1] + ' = ' + (L1.a * t1.pt[0] + L1.b * t1.pt[1]) + '$. ¿Es $' + relTex[L1.rel] + ' ' + L1.c + '$?' },
+        { q: '¿El punto $(' + t2.pt.join(',') + ')$ cumple la segunda?', field: { kind: 'choice', options: [{ v: 's', label: 'Sí' }, { v: 'n', label: 'No' }], exp: t2.ok ? 's' : 'n' }, hint: 'Sustituye: $' + (L2.a * t2.pt[0] + L2.b * t2.pt[1]) + '$ frente a $' + L2.c + '$.' },
+        { q: 'Un punto es solución si cumple <strong>las dos</strong>. Marca los puntos solución:', field: { kind: 'multi', options: opts, exp }, hint: 'Sustituye cada punto en las dos inecuaciones.' }
+      ],
+      solution: '<p>Para cada inecuación dibujamos la recta (cambiando la desigualdad por $=$) y elegimos el semiplano probando un punto que no esté en ella.</p>' + regionSVG(L1, L2, cands, sat) + '<p>' + cands.map(p => '$(' + p.join(',') + ')$: ' + (sat(L1, ...p) ? '✓' : '✗') + ' 1ª, ' + (sat(L2, ...p) ? '✓' : '✗') + ' 2ª').join('<br>') + '</p><p>Son solución: ' + good.map(p => '$(' + p.join(',') + ')$').join(', ') + '.</p>',
+      diagnose(v) { const n = []; const picked = v.x; const extra = picked.filter(p => !exp.includes(p)); if (extra.length) { const p = extra[0].split(',').map(Number); n.push('$(' + extra[0] + ')$ no vale: ' + (!sat(L1, ...p) ? 'no cumple la primera inecuación' : 'no cumple la segunda inecuación') + '. Tiene que cumplir <strong>las dos</strong>.'); } return n; }
+    };
+  }
+};
+function regionSVG(L1, L2, pts, sat) {
+  const S = 6, W = 260, sc = W / (2 * S), X = x => (x + S) * sc, Y = y => (S - y) * sc;
+  let poly = [[-S, -S], [S, -S], [S, S], [-S, S]];
+  const clip = (poly, L) => { const ge = L.rel.startsWith('>'); const f = (p) => { const v = L.a * p[0] + L.b * p[1] - L.c; return ge ? v >= 0 : v <= 0; }; const out = []; for (let i = 0; i < poly.length; i++) { const A = poly[i], B = poly[(i + 1) % poly.length]; const fa = f(A), fb = f(B); if (fa) out.push(A); if (fa !== fb) { const va = L.a * A[0] + L.b * A[1] - L.c, vb = L.a * B[0] + L.b * B[1] - L.c; const t = va / (va - vb); out.push([A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])]); } } return out; };
+  poly = clip(clip(poly, L1), L2);
+  const line = (L, cls) => { let p1, p2; if (L.b !== 0) { p1 = [-S, (L.c - L.a * -S) / L.b]; p2 = [S, (L.c - L.a * S) / L.b]; } else { p1 = [L.c / L.a, -S]; p2 = [L.c / L.a, S]; } return '<line class="' + cls + '" x1="' + X(p1[0]) + '" y1="' + Y(p1[1]) + '" x2="' + X(p2[0]) + '" y2="' + Y(p2[1]) + '"' + (L.rel.length === 1 ? ' stroke-dasharray="6 4"' : '') + '/>'; };
+  let grid = ''; for (let i = -S; i <= S; i++) { grid += '<line class="g" x1="' + X(i) + '" y1="0" x2="' + X(i) + '" y2="' + W + '"/><line class="g" x1="0" y1="' + Y(i) + '" x2="' + W + '" y2="' + Y(i) + '"/>'; }
+  return '<div class="plot"><svg viewBox="0 0 ' + W + ' ' + W + '" role="img" aria-label="Región solución del sistema">' + grid + '<line class="ax" x1="' + X(-S) + '" y1="' + Y(0) + '" x2="' + X(S) + '" y2="' + Y(0) + '"/><line class="ax" x1="' + X(0) + '" y1="' + Y(-S) + '" x2="' + X(0) + '" y2="' + Y(S) + '"/>' +
+    (poly.length > 2 ? '<polygon class="reg" points="' + poly.map(p => X(p[0]) + ',' + Y(p[1])).join(' ') + '"/>' : '') + line(L1, 'l1') + line(L2, 'l2') +
+    pts.map(p => '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="4.5" class="' + (sat(L1, ...p) && sat(L2, ...p) ? 'pin' : 'pout') + '"/>').join('') + '</svg><p class="cap">Zona sombreada: solución. Línea discontinua: el borde no se incluye.</p></div>';
+}
+
+// ---------------- TEMA 2 · SISTEMAS (GAUSS) ----------------
+function gaussSteps(M) { // M: filas [a,b,c,d] enteras → pasos TeX
+  const mat = (A) => '\\left(\\begin{array}{ccc|c}' + A.map(r => r.join(' & ')).join(' \\\\ ') + '\\end{array}\\right)';
+  const A = M.map(r => r.slice()); const out = [mat(A)];
+  const norm = r => { const g = r.reduce((s, v) => gcd(s, v), 0) || 1; const sg = r.find(v => v !== 0) < 0 ? -1 : 1; return r.map(v => v / g * (sg < 0 && false ? -1 : 1)); };
+  // pivote en fila con |a|=1 si existe
+  let pi = A.findIndex(r => Math.abs(r[0]) === 1); if (pi < 0) pi = A.findIndex(r => r[0] !== 0);
+  if (pi > 0) { [A[0], A[pi]] = [A[pi], A[0]]; out.push('\\xrightarrow{F_1\\leftrightarrow F_' + (pi + 1) + '}' + mat(A)); }
+  const ops1 = [];
+  for (let i = 1; i < 3; i++) if (A[i][0] !== 0) { const p = A[0][0], q = A[i][0]; A[i] = norm(A[i].map((v, j) => p * v - q * A[0][j])); ops1.push('F_' + (i + 1) + '\\to ' + (p === 1 ? '' : p) + 'F_' + (i + 1) + (q > 0 ? ' - ' : ' + ') + (Math.abs(q) === 1 ? '' : Math.abs(q)) + 'F_1'); }
+  if (ops1.length) out.push('\\xrightarrow{' + ops1.join(',\\ ') + '}' + mat(A));
+  if (A[1][1] === 0 && A[2][1] !== 0) { [A[1], A[2]] = [A[2], A[1]]; out.push('\\xrightarrow{F_2\\leftrightarrow F_3}' + mat(A)); }
+  if (A[1][1] !== 0 && A[2][1] !== 0) { const p = A[1][1], q = A[2][1]; A[2] = norm(A[2].map((v, j) => p * v - q * A[1][j])); out.push('\\xrightarrow{F_3\\to ' + (p === 1 ? '' : p < 0 ? '(' + p + ')' : p) + 'F_3' + (q > 0 ? ' - ' : ' + ') + (Math.abs(q) === 1 ? '' : Math.abs(q)) + 'F_2}' + mat(A)); }
+  return { tex: out, A };
+}
+G.gauss3 = () => {
+  const type = R.pick(['SCD', 'SCD', 'SCD', 'SCI', 'SI']);
+  for (let tries = 0; tries < 400; tries++) {
+    const sol = [R.int(-3, 3), R.int(-3, 3), R.int(-3, 3)];
+    const row = () => { const r = [R.int(-3, 3), R.int(-3, 3), R.int(-3, 3)]; return r; };
+    let r1 = row(), r2 = row(), r3;
+    if (Math.abs(r1[0]) !== 1) r1[0] = R.pick([1, -1]);
+    if (type === 'SCD') r3 = row(); else { const al = R.pick([1, -1, 2]), be = R.pick([1, 1, -1, 2]); r3 = r1.map((v, i) => al * v + be * r2[i]); r3.al = al; r3.be = be; }
+    const det = r1[0] * (r2[1] * r3[2] - r2[2] * r3[1]) - r1[1] * (r2[0] * r3[2] - r2[2] * r3[0]) + r1[2] * (r2[0] * r3[1] - r2[1] * r3[0]);
+    if (type === 'SCD' && det === 0) continue;
+    if ([r1, r2, r3].some(r => r.filter(v => v === 0).length > 1)) continue;
+    if (r3.some(v => Math.abs(v) > 6)) continue;
+    const D2 = r1[0] * r2[1] - r1[1] * r2[0]; if (type !== 'SCD' && D2 === 0) continue;
+    const rhs = r => r[0] * sol[0] + r[1] * sol[1] + r[2] * sol[2];
+    const M = [r1, r2, r3].map(r => [r[0], r[1], r[2], rhs(r)]);
+    if (type === 'SI') M[2][3] += R.nz(-3, 3);
+    const eqT = (r) => { let s = ''; ['x', 'y', 'z'].forEach((v, i) => { const c = r[i]; if (c === 0) return; s += (s === '' ? (c < 0 ? '-' : '') : (c < 0 ? ' - ' : ' + ')) + (Math.abs(c) === 1 ? '' : Math.abs(c)) + v; }); return s + ' = ' + r[3]; };
+    const sysT = '\\begin{cases} ' + M.map(eqT).join(' \\\\ ') + ' \\end{cases}';
+    const G3 = gaussSteps(M);
+    const fields = [{ id: 'tipo', label: 'Tipo de sistema', kind: 'choice', options: [{ v: 'SCD', label: 'Compatible determinado (una solución)' }, { v: 'SCI', label: 'Compatible indeterminado (infinitas)' }, { v: 'SI', label: 'Incompatible (sin solución)' }], exp: type }];
+    let solTex = '', fx, fy;
+    ['x', 'y', 'z'].forEach((v, i) => fields.push({ id: v, label: '$' + v + ' =$', kind: 'num', exp: type === 'SCD' ? sol[i] : NaN, onlyIf: { tipo: 'SCD' } }));
+    if (type === 'SCD') solTex = 'x = ' + sol[0] + ',\\ y = ' + sol[1] + ',\\ z = ' + sol[2];
+    if (type === 'SCI') {
+      // z = t; resolver las dos primeras
+      const [a1, b1, c1, d1] = M[0], [a2, b2, c2, d2] = M[1];
+      const x0 = new Q(d1 * b2 - b1 * d2, D2), xt = new Q(-c1 * b2 + b1 * c2, D2), y0 = new Q(a1 * d2 - d1 * a2, D2), yt = new Q(-a1 * c2 + c1 * a2, D2);
+      fx = t => x0.v + xt.v * t; fy = t => y0.v + yt.v * t;
+      const ex = (c0, ct) => { if (ct.n === 0) return c0.tex(); const tp = (Math.abs(ct.v) === 1 ? (ct.v < 0 ? '-' : '') : ct.tex()) + '\\lambda'; return c0.n === 0 ? tp : c0.tex() + (ct.v < 0 ? ' - ' + (Math.abs(ct.v) === 1 ? '' : new Q(Math.abs(ct.n), ct.d).tex()) + '\\lambda' : ' + ' + (ct.v === 1 ? '' : ct.tex()) + '\\lambda'); };
+      solTex = 'x = ' + ex(x0, xt) + ',\\quad y = ' + ex(y0, yt) + ',\\quad z = \\lambda';
+    }
+    const xTex = type === 'SCI' ? solTex.match(/x = (.*?),\\quad/)[1] : '', yTex = type === 'SCI' ? solTex.match(/y = (.*?),\\quad/)[1] : '';
+    fields.push({ id: 'xl', label: '$x(\\lambda) =$', kind: 'param', f: type === 'SCI' ? fx : () => NaN, ansTex: xTex, placeholder: 'Ej.: 2 - 3λ', onlyIf: { tipo: 'SCI' } });
+    fields.push({ id: 'yl', label: '$y(\\lambda) =$', kind: 'param', f: type === 'SCI' ? fy : () => NaN, ansTex: yTex, placeholder: 'Ej.: 1 + λ', onlyIf: { tipo: 'SCI' } });
+    fields.forEach(f => { if (f.onlyIf && f.onlyIf.tipo !== type) f.dummy = true; });
+    const last = G3.A[2];
+    const concl = type === 'SCD' ? 'La última fila da $' + last[2] + 'z = ' + last[3] + '$: el sistema es <strong>compatible determinado</strong>. Despejando de abajo arriba: $' + solTex + '$.' : type === 'SCI' ? 'La última fila queda $0 = 0$: el sistema es <strong>compatible indeterminado</strong> (infinitas soluciones). Tomamos $z = \\lambda$ y despejamos: $' + solTex + '$.' : 'La última fila queda $0 = ' + last[3] + '$, imposible: el sistema es <strong>incompatible</strong>.';
+    const steps = [{ q: 'Triangula con Gauss. Tras hacer ceros, ¿cómo queda la <strong>última fila</strong>? Elige:', field: { kind: 'choice', options: [{ v: 'SCD', label: 'Algo como $az = b$ con $a \\ne 0$' }, { v: 'SCI', label: '$0 = 0$' }, { v: 'SI', label: '$0 = b$ con $b \\ne 0$' }], exp: type }, hint: 'Haz ceros debajo del primer coeficiente usando la 1ª fila, y luego debajo del segundo usando la 2ª.' }];
+    if (type === 'SCD') { steps.push({ q: '¿Cuánto vale $z$?', field: { kind: 'num', exp: sol[2] }, hint: 'De la última fila: $' + last[2] + 'z = ' + last[3] + '$.' }); steps.push({ q: 'Sustituye hacia arriba. ¿Cuánto vale $y$?', field: { kind: 'num', exp: sol[1] } }); steps.push({ q: '¿Y $x$?', field: { kind: 'num', exp: sol[0] } }); }
+    if (type === 'SCI') { steps.push({ q: 'Con $z = \\lambda$, despeja $y$ de la 2ª fila triangulada:', field: { kind: 'param', f: fy, ansTex: yTex }, hint: 'Pasa el término de $z$ al otro lado y divide.' }); steps.push({ q: 'Y ahora $x$ de la 1ª:', field: { kind: 'param', f: fx, ansTex: xTex } }); }
+    return {
+      statement: 'Resuelve por el método de Gauss e indica de qué tipo es el sistema: $$' + sysT + '$$',
+      fields, steps,
+      solution: '<p>Escribimos la matriz ampliada y hacemos ceros:</p>' + G3.tex.map(t => '<div class="scroll">$$' + t + '$$</div>').join('') + '<p>' + concl + '</p>',
+      diagnose(v, res) {
+        const n = [];
+        if (v.tipo && v.tipo !== type) n.push(type === 'SI' ? 'Revisa la última fila: al triangular queda $0 = ' + last[3] + '$, y eso es imposible → incompatible.' : type === 'SCI' ? 'La tercera ecuación es combinación de las otras dos: al triangular desaparece ($0=0$). Eso da infinitas soluciones.' : 'Al triangular, la última fila conserva la $z$, así que hay solución única.');
+        if (type === 'SCD' && v.tipo === 'SCD' && [v.x, v.y, v.z].every(a => typeof a === 'number')) {
+          const fails = M.map((r, i) => ({ i, val: r[0] * v.x + r[1] * v.y + r[2] * v.z, rhs: r[3] })).filter(o => !close(o.val, o.rhs));
+          if (fails.length && fails.length < 3) n.push('Comprueba tu solución: cumple ' + (3 - fails.length === 1 ? 'una ecuación' : 'dos ecuaciones') + ' pero en la ' + fails.map(o => (o.i + 1) + 'ª').join(' y la ') + ' da $' + fails.map(o => numTex(o.val)).join('$ y $') + '$ en vez de $' + fails.map(o => o.rhs).join('$ y $') + '$. Revisa la operación de filas en la que la usaste.');
+          else if (fails.length === 3) n.push('Tu solución no cumple ninguna ecuación. Sustituye siempre al final para comprobar.');
+        }
+        return n;
+      }
+    };
+  }
+};
+
+// ---------------- TEMA 3 · TRIGONOMETRÍA ----------------
+const SGN = { 1: [1, 1, 1], 2: [1, -1, -1], 3: [-1, -1, 1], 4: [-1, 1, -1] }; // sen, cos, tan
+G.trig_from_one = () => {
+  const given = R.pick(['tan', 'tan', 'sen', 'cos']); const quad = R.int(1, 4); const [ss, sc, st] = SGN[quad];
+  let senV, cosV, tanV, senT, cosT, tanT, gT, steps;
+  const qName = ['', '1.er', '2.º', '3.er', '4.º'][quad] + ' cuadrante';
+  if (given === 'tan') {
+    const [p, q] = R.pick([[1, 7], [1, 2], [2, 3], [3, 4], [1, 3], [4, 3], [5, 12], [2, 1], [3, 1], [1, 1]]);
+    const h2 = p * p + q * q; tanV = st * p / q; cosV = sc * q / Math.sqrt(h2); senV = ss * p / Math.sqrt(h2);
+    cosT = overSqrtTex(sc * q, h2); senT = overSqrtTex(ss * p, h2); gT = '\\operatorname{tg}\\alpha = ' + new Q(st * p, q).tex(); tanT = new Q(st * p, q).tex();
+    steps = [
+      { q: 'Usa $1 + \\operatorname{tg}^2\\alpha = \\frac{1}{\\cos^2\\alpha}$. ¿Cuánto vale $\\cos^2\\alpha$?', field: { kind: 'num', exp: q * q / h2, ansTex: new Q(q * q, h2).tex() }, hint: '$1 + \\left(' + tanT + '\\right)^2 = ' + new Q(h2, q * q).tex() + '$, así que $\\cos^2\\alpha = ' + new Q(q * q, h2).tex() + '$.' },
+      { q: '$\\cos\\alpha$ (con el signo que corresponde al ' + qName + '):', field: { kind: 'num', exp: cosV, ansTex: cosT }, hint: 'En el ' + qName + ' el coseno es ' + (sc > 0 ? 'positivo' : 'negativo') + '.' },
+      { q: '$\\operatorname{sen}\\alpha = \\operatorname{tg}\\alpha\\cdot\\cos\\alpha =$', field: { kind: 'num', exp: senV, ansTex: senT } }
+    ];
+  } else {
+    const [a, b] = R.pick([[1, 3], [2, 3], [3, 5], [4, 5], [1, 4], [2, 5], [5, 13], [1, 2], [12, 13], [3, 4]]);
+    const r2 = b * b - a * a; const [s0, rr] = sqrtSplit(r2);
+    const gS = given === 'sen' ? ss : sc, oS = given === 'sen' ? sc : ss;
+    const gv = gS * a / b, ov = oS * Math.sqrt(r2) / b, oT = radTex(oS * s0, rr, b);
+    const tv = given === 'sen' ? gv / ov : ov / gv;
+    tanT = given === 'sen' ? overSqrtTex(st * a, r2) : radTex(st * s0, rr, a); tanV = tv;
+    if (given === 'sen') { senV = gv; cosV = ov; senT = new Q(gS * a, b).tex(); cosT = oT; gT = '\\operatorname{sen}\\alpha = ' + senT; }
+    else { cosV = gv; senV = ov; cosT = new Q(gS * a, b).tex(); senT = oT; gT = '\\cos\\alpha = ' + cosT; }
+    const other = given === 'sen' ? '\\cos' : '\\operatorname{sen}';
+    steps = [
+      { q: 'Con $\\operatorname{sen}^2\\alpha + \\cos^2\\alpha = 1$: ¿cuánto vale $' + other + '^2\\alpha$?', field: { kind: 'num', exp: r2 / (b * b), ansTex: new Q(r2, b * b).tex() }, hint: '$1 - \\left(' + new Q(a, b).tex() + '\\right)^2$' },
+      { q: '$' + other + '\\alpha$ (signo según el ' + qName + '):', field: { kind: 'num', exp: ov, ansTex: oT }, hint: 'En el ' + qName + ': seno ' + (ss > 0 ? '+' : '−') + ', coseno ' + (sc > 0 ? '+' : '−') + '.' },
+      { q: '$\\operatorname{tg}\\alpha = \\frac{\\operatorname{sen}\\alpha}{\\cos\\alpha} =$', field: { kind: 'num', exp: tanV, ansTex: tanT } }
+    ];
+  }
+  const fields = given === 'tan' ? [{ id: 'sen', label: '$\\operatorname{sen}\\alpha =$', kind: 'num', exp: senV, ansTex: senT, tol: 1e-3 }, { id: 'cos', label: '$\\cos\\alpha =$', kind: 'num', exp: cosV, ansTex: cosT, tol: 1e-3 }]
+    : given === 'sen' ? [{ id: 'cos', label: '$\\cos\\alpha =$', kind: 'num', exp: cosV, ansTex: cosT, tol: 1e-3 }, { id: 'tan', label: '$\\operatorname{tg}\\alpha =$', kind: 'num', exp: tanV, ansTex: tanT, tol: 1e-3 }]
+      : [{ id: 'sen', label: '$\\operatorname{sen}\\alpha =$', kind: 'num', exp: senV, ansTex: senT, tol: 1e-3 }, { id: 'tan', label: '$\\operatorname{tg}\\alpha =$', kind: 'num', exp: tanV, ansTex: tanT, tol: 1e-3 }];
+  fields.forEach(f => { f.placeholder = 'Ej.: -√2/10'; });
+  return {
+    statement: 'Sabiendo que $' + gT + '$ y que $\\alpha$ está en el <strong>' + qName + '</strong>, halla las otras razones trigonométricas.',
+    fields, steps,
+    solution: '<p>Signos en el ' + qName + ': $\\operatorname{sen}$ ' + (ss > 0 ? '$+$' : '$-$') + ', $\\cos$ ' + (sc > 0 ? '$+$' : '$-$') + ', $\\operatorname{tg}$ ' + (st > 0 ? '$+$' : '$-$') + '.</p>' + steps.map(s => '<p>' + s.q.replace(/ ¿Cuánto vale.*$/, '').replace(/:$/, '') + ' $\\;\\to\\; ' + s.field.ansTex + '$</p>').join('') + '<p>$$\\operatorname{sen}\\alpha = ' + senT + ',\\quad \\cos\\alpha = ' + cosT + ',\\quad \\operatorname{tg}\\alpha = ' + tanT + '$$</p>',
+    diagnose(v) {
+      const n = []; const ex = { sen: senV, cos: cosV, tan: tanV };
+      const ids = fields.map(f => f.id); const bad = ids.filter(id => typeof v[id] === 'number' && !close(v[id], ex[id], 1e-3));
+      if (bad.some(id => close(v[id], -ex[id], 1e-3))) n.push('El valor absoluto está bien pero el <strong>signo</strong> no. En el ' + qName + ': seno ' + (ss > 0 ? 'positivo' : 'negativo') + ', coseno ' + (sc > 0 ? 'positivo' : 'negativo') + ', tangente ' + (st > 0 ? 'positiva' : 'negativa') + '.');
+      if (ids.includes('sen') && ids.includes('cos') && close(Math.abs(v.sen || 0), Math.abs(cosV), 1e-3) && close(Math.abs(v.cos || 0), Math.abs(senV), 1e-3) && !close(Math.abs(senV), Math.abs(cosV))) n.push('Has intercambiado seno y coseno. Recuerda: $\\operatorname{tg}\\alpha = \\frac{\\operatorname{sen}\\alpha}{\\cos\\alpha}$, y $1+\\operatorname{tg}^2\\alpha = \\frac{1}{\\cos^2\\alpha}$ te da el <strong>coseno</strong>.');
+      if (ids.includes('tan') && typeof v.tan === 'number' && close(v.tan, 1 / tanV, 1e-3) && !close(Math.abs(tanV), 1)) n.push('La tangente está invertida: $\\operatorname{tg}\\alpha = \\frac{\\operatorname{sen}\\alpha}{\\cos\\alpha}$, no al revés.');
+      return n;
+    }
+  };
+};
+G.trig_reduce = () => {
+  const ang = R.pick([120, 135, 150, 210, 225, 240, 300, 315, 330, 390, 405, 420, 750, -30, -45, -60, -120, 495, 510]);
+  const fn = R.pick(['sen', 'cos', 'tan']);
+  const red = ((ang % 360) + 360) % 360; const quad = red < 90 ? 1 : red < 180 ? 2 : red < 270 ? 3 : 4;
+  const ref = quad === 1 ? red : quad === 2 ? 180 - red : quad === 3 ? red - 180 : 360 - red;
+  const base = { sen: { 30: ['\\frac{1}{2}', 0.5], 45: ['\\frac{\\sqrt2}{2}', Math.SQRT1_2], 60: ['\\frac{\\sqrt3}{2}', Math.sqrt(3) / 2] }, cos: { 30: ['\\frac{\\sqrt3}{2}', Math.sqrt(3) / 2], 45: ['\\frac{\\sqrt2}{2}', Math.SQRT1_2], 60: ['\\frac{1}{2}', 0.5] }, tan: { 30: ['\\frac{\\sqrt3}{3}', Math.sqrt(3) / 3], 45: ['1', 1], 60: ['\\sqrt3', Math.sqrt(3)] } };
+  const sg = SGN[quad][fn === 'sen' ? 0 : fn === 'cos' ? 1 : 2];
+  const [bt, bv] = base[fn][ref]; const val = sg * bv; const vt = (sg < 0 ? '-' : '') + bt;
+  const fT = fn === 'sen' ? '\\operatorname{sen}' : fn === 'cos' ? '\\cos' : '\\operatorname{tg}';
+  const compl = fn === 'sen' ? base.cos[ref][1] : fn === 'cos' ? base.sen[ref][1] : 1 / base.tan[ref][1];
+  return {
+    statement: 'Calcula <strong>sin calculadora</strong>, reduciendo al primer cuadrante: $$' + fT + '\\,(' + ang + '^\\circ)$$',
+    fields: [{ id: 'x', label: 'Valor exacto', kind: 'num', exp: val, ansTex: vt, tol: 2e-3, placeholder: 'Ej.: -√3/2' }],
+    steps: [
+      ...(red !== ang ? [{ q: 'Ángulo equivalente entre $0^\\circ$ y $360^\\circ$:', field: { kind: 'num', exp: red }, hint: 'Suma o resta vueltas completas de $360^\\circ$.' }] : []),
+      { q: '¿En qué cuadrante está? ¿Cuál es su ángulo de referencia del primer cuadrante? (en grados)', field: { kind: 'num', exp: ref }, hint: quad === 2 ? '2.º cuadrante: $180^\\circ - \\alpha$.' : quad === 3 ? '3.er cuadrante: $\\alpha - 180^\\circ$.' : quad === 4 ? '4.º cuadrante: $360^\\circ - \\alpha$.' : 'Ya está en el primer cuadrante.' },
+      { q: 'Valor con su signo:', field: { kind: 'num', exp: val, ansTex: vt, tol: 2e-3 }, hint: '$' + fT + '\\,' + ref + '^\\circ = ' + bt + '$. En el ' + quad + '.º cuadrante, $' + fT + '$ es ' + (sg > 0 ? 'positivo' : 'negativo') + '.' }
+    ],
+    solution: '<p>' + (red !== ang ? '$' + ang + '^\\circ$ equivale a $' + red + '^\\circ$. ' : '') + '$' + red + '^\\circ$ está en el ' + quad + '.º cuadrante y su ángulo de referencia es $' + ref + '^\\circ$.</p><p>$$' + fT + '\\,' + ang + '^\\circ = ' + (sg < 0 ? '-' : '') + fT + '\\,' + ref + '^\\circ = ' + vt + '$$</p>',
+    diagnose(v) { const n = []; if (close(v.x, -val, 2e-3)) n.push('El valor es correcto salvo el <strong>signo</strong>. En el ' + quad + '.º cuadrante $' + fT + '$ es ' + (sg > 0 ? 'positivo' : 'negativo') + '.'); else if (close(Math.abs(v.x), compl, 2e-3) && !close(compl, bv)) n.push('Has usado el valor de otra razón (¿seno por coseno?). Repasa la tabla de $30^\\circ, 45^\\circ, 60^\\circ$.'); else if (close(v.x, ref)) n.push('Ese es el ángulo de referencia. Ahora calcula la razón trigonométrica de ese ángulo.'); return n; }
+  };
+};
+G.tri_solve = () => {
+  const kind = R.pick(['sas', 'aas', 'sss']); const rad = Math.PI / 180;
+  let a, b, c, A, B, C, statement, fields, steps, solution, diagnose;
+  if (kind === 'sas') {
+    b = R.int(4, 15); c = R.int(4, 15); A = R.pick([35, 40, 50, 60, 65, 70, 75, 110, 120]);
+    a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * rad)); B = Math.asin(b * Math.sin(A * rad) / a) / rad; if (b > a && b * b > a * a + c * c) B = 180 - B; C = 180 - A - B;
+    const a2 = a * a; const wRad = Math.sqrt(Math.max(0, b * b + c * c - 2 * b * c * Math.cos(A))), wPlus = Math.sqrt(b * b + c * c + 2 * b * c * Math.cos(A * rad));
+    statement = 'En un triángulo $ABC$ se conocen $b = ' + b + '$ cm, $c = ' + c + '$ cm y el ángulo comprendido $\\hat A = ' + A + '^\\circ$. Calcula el lado $a$ (redondea a centésimas).';
+    fields = [{ id: 'a', label: '$a =$ (cm)', kind: 'num', exp: a, tol: 6e-3, abs: 0.011, ansTex: dec(a, 2) }];
+    steps = [{ q: 'Teorema del coseno: $a^2 = b^2 + c^2 - 2bc\\cos\\hat A$. ¿Cuánto vale $a^2$?', field: { kind: 'num', exp: a2, tol: 6e-3, abs: 0.05, ansTex: dec(a2, 2) }, hint: '$' + b * b + ' + ' + c * c + ' - ' + 2 * b * c + '\\cos ' + A + '^\\circ$. Calculadora en modo <strong>DEG</strong>.' }, { q: '$a = \\sqrt{a^2} =$', field: { kind: 'num', exp: a, tol: 6e-3, abs: 0.011, ansTex: dec(a, 2) } }];
+    solution = '<p>Conocemos dos lados y el ángulo que forman: <strong>teorema del coseno</strong>.</p><p>$$a^2 = ' + b + '^2 + ' + c + '^2 - 2\\cdot ' + b + '\\cdot ' + c + '\\cdot\\cos ' + A + '^\\circ = ' + dec(a2, 2) + ' \\Rightarrow a \\approx ' + dec(a, 2) + '\\text{ cm}$$</p>';
+    diagnose = (v) => { const n = []; if (close(v.a, wRad, 4e-3)) n.push('Tienes la calculadora en <strong>radianes</strong>. Ponla en modo DEG (grados).'); else if (close(v.a, wPlus, 4e-3)) n.push('En el teorema del coseno el término es $-2bc\\cos\\hat A$ (con signo menos).'); else if (close(v.a, a2, 4e-3)) n.push('Ese es $a^2$; falta hacer la raíz cuadrada.'); return n; };
+  } else if (kind === 'aas') {
+    A = R.int(30, 80); B = R.int(25, 70); C = 180 - A - B; a = R.int(5, 20);
+    b = a * Math.sin(B * rad) / Math.sin(A * rad);
+    const wRad = a * Math.sin(B) / Math.sin(A), wInv = a * Math.sin(A * rad) / Math.sin(B * rad);
+    statement = 'En un triángulo $ABC$: $\\hat A = ' + A + '^\\circ$, $\\hat B = ' + B + '^\\circ$ y $a = ' + a + '$ m. Calcula el ángulo $\\hat C$ y el lado $b$ (centésimas).';
+    fields = [{ id: 'C', label: '$\\hat C =$ (grados)', kind: 'num', exp: C, tol: 1e-3 }, { id: 'b', label: '$b =$ (m)', kind: 'num', exp: b, tol: 6e-3, abs: 0.011, ansTex: dec(b, 2) }];
+    steps = [{ q: '$\\hat C = 180^\\circ - \\hat A - \\hat B =$', field: { kind: 'num', exp: C } }, { q: 'Teorema del seno: $\\frac{a}{\\operatorname{sen}\\hat A} = \\frac{b}{\\operatorname{sen}\\hat B}$. ¿Cuánto vale $b$?', field: { kind: 'num', exp: b, tol: 6e-3, abs: 0.011, ansTex: dec(b, 2) }, hint: '$b = \\frac{' + a + '\\cdot\\operatorname{sen}' + B + '^\\circ}{\\operatorname{sen}' + A + '^\\circ}$' }];
+    solution = '<p>$\\hat C = 180^\\circ - ' + A + '^\\circ - ' + B + '^\\circ = ' + C + '^\\circ$.</p><p>Teorema del seno: $$\\frac{' + a + '}{\\operatorname{sen}' + A + '^\\circ} = \\frac{b}{\\operatorname{sen}' + B + '^\\circ} \\Rightarrow b = \\frac{' + a + '\\cdot\\operatorname{sen}' + B + '^\\circ}{\\operatorname{sen}' + A + '^\\circ} \\approx ' + dec(b, 2) + '\\text{ m}$$</p>';
+    diagnose = (v) => { const n = []; if (close(v.b, wRad, 4e-3)) n.push('Calculadora en <strong>radianes</strong>: cámbiala a DEG.'); else if (close(v.b, wInv, 4e-3)) n.push('Has puesto los senos al revés: cada lado va con el seno de su ángulo <strong>opuesto</strong>, $b = \\frac{a\\,\\operatorname{sen}\\hat B}{\\operatorname{sen}\\hat A}$.'); return n; };
+  } else {
+    for (;;) { a = R.int(4, 14); b = R.int(4, 14); c = R.int(4, 14); if (a < b + c && b < a + c && c < a + b && !(a === b && b === c)) break; }
+    const cosA = (b * b + c * c - a * a) / (2 * b * c); A = Math.acos(cosA) / rad;
+    statement = 'Los lados de un triángulo miden $a = ' + a + '$, $b = ' + b + '$ y $c = ' + c + '$ cm. Calcula el ángulo $\\hat A$ (en grados, con dos decimales).';
+    fields = [{ id: 'A', label: '$\\hat A =$ (grados)', kind: 'num', exp: A, tol: 1e-3, abs: 0.011, ansTex: dec(A, 2) + '^\\circ' }];
+    steps = [{ q: 'Despeja del teorema del coseno: $\\cos\\hat A = \\frac{b^2 + c^2 - a^2}{2bc} =$', field: { kind: 'num', exp: cosA, tol: 1e-3, abs: 0.001, ansTex: dec(cosA, 4) } }, { q: '$\\hat A = \\arccos(\\ldots) =$ (grados)', field: { kind: 'num', exp: A, tol: 1e-3, abs: 0.011, ansTex: dec(A, 2) }, hint: 'Tecla $\\cos^{-1}$ en modo DEG.' }];
+    solution = '<p>Conocemos los tres lados: teorema del coseno despejando el ángulo.</p><p>$$\\cos\\hat A = \\frac{' + b + '^2 + ' + c + '^2 - ' + a + '^2}{2\\cdot ' + b + '\\cdot ' + c + '} = ' + dec(cosA, 4) + ' \\Rightarrow \\hat A \\approx ' + dec(A, 2) + '^\\circ$$</p>';
+    diagnose = (v) => { const n = []; if (close(v.A, A * rad, 4e-3)) n.push('Lo has dado en <strong>radianes</strong>. Pon la calculadora en DEG.'); else if (close(v.A, cosA, 4e-3)) n.push('Ese es el coseno del ángulo; aplica $\\cos^{-1}$ para obtener el ángulo.'); return n; };
+  }
+  return { statement, fields, steps, solution, diagnose };
+};
+
+// ===================== CORRECTOR =====================
+const SAMPLE_X = [-3.73, -2.31, -1.37, -0.43, 0.61, 1.77, 2.93, 4.19, 5.3];
+function checkField(f, raw, picked) {
+  const out = { ok: false, val: null, err: null, note: null };
+  try {
+    switch (f.kind) {
+      case 'num': {
+        const v = parseNum(raw); out.val = v;
+        const tol = f.tol || 1e-6; out.ok = close(v, f.exp, tol) || (f.abs != null && Math.abs(v - f.exp) <= f.abs);
+        if (!out.ok && Math.abs(v - f.exp) < 0.051 * Math.max(1, Math.abs(f.exp)) && Math.abs(v - f.exp) > 1e-9 && (f.tol || 0) < 1e-2) out.note = 'Muy cerca, pero no exacto. Si has redondeado, da más decimales o el valor exacto (fracción o raíz).';
+        break;
+      }
+      case 'set': {
+        const v = parseSet(raw); out.val = v; out.ok = sameSet(v, f.exp);
+        if (!out.ok) {
+          const extra = uniq(v).filter(x => !f.exp.some(y => close(x, y, 1e-5))), miss = f.exp.filter(y => !v.some(x => close(x, y, 1e-5)));
+          if (!extra.length && miss.length) out.note = 'Lo que has puesto es correcto, pero <strong>falta ' + (miss.length > 1 ? 'alguna solución' : 'una solución') + '</strong>.';
+          else if (extra.length && !miss.length) out.note = 'Tienes todas las soluciones buenas, pero <strong>sobra</strong> $' + extra.map(numTex).join('$, $') + '$.';
+        }
+        break;
+      }
+      case 'interval': {
+        const v = I.parse(raw); out.val = v; out.ok = I.eq(v, f.exp);
+        break;
+      }
+      case 'expr': case 'param': {
+        const ast = parseExpr(raw); out.ast = ast; const vn = f.kind === 'param' ? 't' : 'x';
+        const g = (x) => evalAst(ast, { [vn]: x, x: f.kind === 'param' ? NaN : x });
+        let good = 0, tested = 0, firstBad = null;
+        for (const x of SAMPLE_X) { const e = f.f(x); if (!isFinite(e)) continue; tested++; const s = g(x); if (isFinite(s) && close(s, e, 1e-6)) good++; else if (firstBad === null) firstBad = { x, e, s }; }
+        out.ok = tested > 0 && good === tested; out.val = ast;
+        if (out.ok && f.cancel && f.cancel.length) {
+          const unsimp = f.cancel.filter(c => !isFinite(g(c)) || isNaN(g(c)));
+          if (unsimp.length) { out.ok = false; out.note = 'Es equivalente, pero <strong>no está simplificada</strong>: todavía puedes tachar el factor $' + P.lin(unsimp[0]) + '$ arriba y abajo.'; }
+        }
+        if (!out.ok && !out.note && firstBad && f.kind === 'expr') { const xx = 2; const e = f.f(xx), s = g(xx); out.note = 'Comprueba sustituyendo un número: para $x = ' + xx + '$ el resultado correcto vale $' + (isFinite(e) ? numTex(Math.round(e * 1e4) / 1e4) : '\\text{(no existe)}') + '$ y tu expresión da $' + (isFinite(s) ? numTex(Math.round(s * 1e4) / 1e4) : '\\text{(no existe)}') + '$.'; }
+        break;
+      }
+      case 'factor': {
+        const ast = parseExpr(raw); out.ast = ast; const g = x => evalAst(ast, { x });
+        const eqv = SAMPLE_X.every(x => close(g(x), P.ev(f.poly, x), 1e-6)); out.val = ast;
+        if (!eqv) { out.ok = false; break; }
+        const facs = topFactors(ast).filter(hasVar);
+        let notFact = null;
+        for (const fa of facs) {
+          const c = fitPoly(x => evalAst(fa, { x })); const d = c.length - 1;
+          if (d === 2) { const disc = c[1] * c[1] - 4 * c[2] * c[0]; if (disc >= -1e-9) { notFact = c; break; } }
+          if (d >= 3) { notFact = c; break; }
+        }
+        if (facs.length === 0 || (facs.length === 1 && fitPoly(x => evalAst(facs[0], { x })).length - 1 >= 2 && notFact)) { out.ok = false; out.note = 'Es el mismo polinomio, pero <strong>no está factorizado</strong>: escríbelo como producto de factores, por ejemplo $2x(x-1)^2(x+3)$.'; break; }
+        if (notFact) { out.ok = false; out.note = 'Vas bien, pero el factor $' + P.tex(notFact) + '$ todavía se puede descomponer.'; break; }
+        out.ok = true; break;
+      }
+      case 'choice': { out.val = raw; if (!raw) throw new Error('elige una opción'); out.ok = raw === f.exp; break; }
+      case 'multi': { const v = picked || []; out.val = v; out.ok = v.length === f.exp.length && v.every(x => f.exp.includes(x)); if (!v.length) throw new Error('marca al menos un punto'); break; }
+    }
+  } catch (e) { out.err = e.message || String(e); }
+  return out;
+}
+function ansHTML(f) {
+  switch (f.kind) {
+    case 'num': return '$' + (f.ansTex || numTex(f.exp)) + '$';
+    case 'set': return '$' + (f.exp.length ? 'x = ' + f.exp.map(numTex).join(';\\ ') : '\\text{ninguna}') + '$';
+    case 'interval': return '$' + I.tex(f.exp) + '$';
+    case 'expr': case 'param': case 'factor': return '$' + f.ansTex + '$';
+    case 'choice': return f.options.find(o => o.v === f.exp).label;
+    case 'multi': return f.options.filter(o => f.exp.includes(o.v)).map(o => o.label).join(', ');
+  }
+  return '';
+}
+
+// ===================== TEMAS, TEORÍA Y VÍDEOS =====================
+const YT = (id) => 'https://www.youtube.com/watch?v=' + id;
+const YTL = (id) => 'https://www.youtube.com/playlist?list=' + id;
+const TOPICS = [
+  {
+    id: 'logaritmos', tema: 1, title: 'Logaritmos', blurb: 'Definición, propiedades y cálculo con datos',
+    gens: [['log_def', 'Definición', 'Básico'], ['log_props', 'Propiedades con datos', 'Examen']],
+    theory: `
+<h3>Qué es un logaritmo</h3>
+<p>El logaritmo es un <strong>exponente</strong>: $$\\log_b N = k \\iff b^k = N \\qquad (b>0,\\ b\\neq 1,\\ N>0)$$</p>
+<p>Ejemplos: $\\log_2 32 = 5$ porque $2^5=32$; $\\log_3\\frac19 = -2$ porque $3^{-2}=\\frac19$; $\\log_5\\sqrt5 = \\frac12$.</p>
+<p>Notación: $\\log N$ es base 10 y $\\ln N$ es base $e$. Siempre: $\\log_b 1 = 0$, $\\log_b b = 1$.</p>
+<h3>Propiedades</h3>
+<div class="formulas">
+<p>$$\\log_b(M\\cdot N) = \\log_b M + \\log_b N$$</p>
+<p>$$\\log_b\\frac{M}{N} = \\log_b M - \\log_b N$$</p>
+<p>$$\\log_b M^t = t\\,\\log_b M \\qquad \\log_b\\sqrt[n]{M} = \\frac1n\\log_b M$$</p>
+<p>$$\\text{Cambio de base: } \\log_b N = \\frac{\\log N}{\\log b}$$</p>
+</div>
+<h3>Método para «sabiendo que $\\log a = \\ldots$, calcula…»</h3>
+<ol><li>Separa numerador y denominador: $\\log\\frac{A}{B} = \\log A - \\log B$.</li><li>Convierte raíces en exponentes fraccionarios y productos en sumas.</li><li>Los números se escriben como potencia de la base: $\\log_3 81 = 4$.</li><li>Sustituye y opera con <strong>paréntesis</strong> al restar.</li></ol>
+<div class="example"><p class="ex-h">Ejemplo</p><p>Con $\\log_3 a = 2$ y $\\log_3 b = 1$: $$\\log_3\\frac{\\sqrt{a^3b}}{9a} = \\tfrac12(3\\cdot 2 + 1) - (2 + 2) = 3{,}5 - 4 = -0{,}5$$</p></div>
+<h3>Errores típicos</h3>
+<ul class="errs"><li>$\\log(M+N) \\neq \\log M + \\log N$. La propiedad es para productos.</li><li>Olvidar que la raíz divide a <strong>todo</strong> el logaritmo del radicando.</li><li>Restar el denominador sin paréntesis: $-\\log(9ab) = -2 - \\log a - \\log b$.</li><li>Escribir $\\log_3 81 = 81$ (es 4).</li></ul>`,
+    videos: [['Propiedades de los logaritmos', YT('3IOSHOo5vcU')], ['Matemáticas 1º Bachillerato · Logaritmos', YT('aQ7TMijefpQ')], ['Hallar logaritmos usando la definición', YT('P1SU7mDA00s')], ['Lista: Logaritmos 1º Bachillerato (trucos y ejercicios)', YTL('PLunRFUHsCA1zF1miJo-5TtzWVlnDRWT94')]]
+  },
+  {
+    id: 'valor-absoluto', tema: 1, title: 'Valor absoluto', blurb: 'Desigualdades y ecuaciones con |x|',
+    gens: [['abs_ineq', 'Inecuación |ax+b| < c', 'Básico'], ['abs_eq2', 'Ecuación con dos valores absolutos', 'Examen']],
+    theory: `
+<h3>Definición</h3>
+<p>$$|x| = \\begin{cases} x & \\text{si } x \\ge 0 \\\\ -x & \\text{si } x<0 \\end{cases}$$ Es la <strong>distancia</strong> de $x$ al 0. $|x-a|$ es la distancia de $x$ a $a$.</p>
+<h3>Desigualdades</h3>
+<div class="formulas"><p>$$|u| < c \\iff -c < u < c \\quad\\text{(entre: un intervalo)}$$</p><p>$$|u| > c \\iff u < -c \\ \\text{ o } \\ u > c \\quad\\text{(fuera: dos semirrectas)}$$</p></div>
+<div class="example"><p class="ex-h">Ejemplo</p><p>$|3x-7|<5 \\iff -5<3x-7<5 \\iff 2<3x<12 \\iff \\frac23<x<4$. Solución: $\\left(\\frac23,\\,4\\right)$.</p></div>
+<h3>Ecuaciones con varios valores absolutos</h3>
+<ol><li>Iguala a 0 lo de dentro de cada barra: esos puntos parten la recta en tramos.</li><li>En cada tramo, cada $|\\ldots|$ es «lo de dentro» o «menos lo de dentro» (prueba un número del tramo).</li><li>Resuelve la ecuación sin barras de cada tramo.</li><li><strong>Comprueba que la solución cae dentro de su tramo.</strong> Si no, se descarta.</li></ol>
+<div class="example"><p class="ex-h">Ejemplo (tipo examen)</p><p>$|x+4|+3x = |x-2|+9$. Puntos: $-4$ y $2$.</p><p>• $x<-4$: $-x-4+3x = -x+2+9 \\Rightarrow x=5$ ✗ (no es $<-4$)<br>• $-4\\le x<2$: $x+4+3x = -x+2+9 \\Rightarrow x=\\frac75$ ✓<br>• $x\\ge 2$: $x+4+3x = x-2+9 \\Rightarrow x=1$ ✗</p><p>Solución: $x=\\frac75$.</p></div>
+<h3>Errores típicos</h3>
+<ul class="errs"><li>Dar como válidas soluciones que no están en su tramo.</li><li>Quitar las barras sin cambiar el signo en el tramo donde lo de dentro es negativo.</li><li>Con $|u|>c$, poner el intervalo de dentro.</li></ul>`,
+    videos: [['Ecuación con dos valores absolutos', YT('2ae47x_Xe9A')], ['Ecuaciones con valor absoluto · julioprofe', YT('Sr1YreAajps')], ['Inecuaciones con valor absoluto · Ejemplo 1', YT('Bfb0efPKb-0')]]
+  },
+  {
+    id: 'polinomios', tema: 2, title: 'Polinomios', blurb: 'Raíces, Ruffini y factorización',
+    gens: [['factor', 'Factorizar', 'Medio']],
+    theory: `
+<h3>Ideas clave</h3>
+<ul><li><strong>Teorema del resto:</strong> el resto de $P(x):(x-a)$ es $P(a)$.</li><li>$a$ es <strong>raíz</strong> si $P(a)=0$, y entonces $(x-a)$ es un factor.</li><li>Las raíces enteras son divisores del término independiente.</li></ul>
+<h3>Cómo factorizar, en este orden</h3>
+<ol><li><strong>Factor común</strong> (si no hay término independiente): $x^4+2x^3 = x^3(x+2)$.</li><li><strong>Identidades notables:</strong> $x^2-9=(x-3)(x+3)$, $x^2-6x+9=(x-3)^2$.</li><li><strong>2º grado:</strong> fórmula. Si $x_1, x_2$ son raíces, $ax^2+bx+c = a(x-x_1)(x-x_2)$.</li><li><strong>Ruffini</strong> con los divisores del término independiente, hasta que quede grado 2.</li></ol>
+<div class="example"><p class="ex-h">Ejemplo</p><p>$P(x) = 2x^3 - 2x^2 - 8x + 8$. Factor común 2: $2(x^3 - x^2 - 4x + 4)$. Probamos $x=1$: $1-1-4+4=0$ ✓. Ruffini da $x^2-4 = (x-2)(x+2)$.</p><p>$$P(x) = 2(x-1)(x-2)(x+2)$$</p></div>
+<h3>Errores típicos</h3>
+<ul class="errs"><li>Olvidar el coeficiente principal (el 2 del ejemplo).</li><li>Signo del factor: la raíz $x=-3$ da el factor $(x+3)$.</li><li>Dejar un factor de 2º grado que aún tiene raíces.</li></ul>`,
+    videos: [['Cómo factorizar polinomios: Ruffini, raíces, factores', YT('iNCssLN_zts')], ['Factorización por Ruffini · 1º Bachillerato (Academia Usero)', YT('Az7R-q5iWMw')], ['Factorizar polinomios por Ruffini y ecuaciones', YT('BZ_wsMCactg')]]
+  },
+  {
+    id: 'fracciones', tema: 2, title: 'Fracciones algebraicas', blurb: 'Simplificar, sumar, multiplicar y dividir',
+    gens: [['frac_simplify', 'Simplificar', 'Básico'], ['frac_sum', 'Sumar y restar', 'Medio'], ['frac_ops', 'Operación combinada', 'Examen']],
+    theory: `
+<h3>Simplificar</h3>
+<p>Se factoriza numerador y denominador y se tachan <strong>factores</strong> comunes: $$\\frac{x^2-4}{x^2+2x} = \\frac{(x-2)(x+2)}{x(x+2)} = \\frac{x-2}{x}$$</p>
+<h3>Operaciones</h3>
+<div class="formulas"><p>$$\\frac AB \\pm \\frac CD:\\ \\text{reducir a común denominador (m.c.m. de los denominadores factorizados)}$$</p><p>$$\\frac AB\\cdot\\frac CD = \\frac{A\\cdot C}{B\\cdot D} \\qquad \\frac AB : \\frac CD = \\frac{A\\cdot D}{B\\cdot C}$$</p></div>
+<p>Truco: <strong>factoriza todo antes de multiplicar</strong>. Así se ve qué se tacha y no hay que desarrollar.</p>
+<div class="example"><p class="ex-h">Ejemplo (tipo examen)</p><p>$$\\left(\\frac{x^2-4}{x+1}:\\frac{x^2+2x}{x^3-x}\\right)-(x^2-3x) = \\frac{(x-2)(x+2)\\cdot x(x-1)(x+1)}{(x+1)\\cdot x(x+2)} - (x^2-3x)$$ $$= (x-2)(x-1) - x^2 + 3x = x^2-3x+2-x^2+3x = 2$$</p></div>
+<h3>Errores típicos</h3>
+<ul class="errs"><li>Tachar sumandos: $\\frac{x^2+3}{x^2}\\neq 3$.</li><li>Dividir multiplicando sin invertir la segunda fracción.</li><li>Restar un numerador sin paréntesis: el $-$ cambia el signo de todos sus términos.</li></ul>`,
+    videos: [['Fracciones algebraicas: operar y simplificar', YT('WvJuqlLwjxI')], ['Simplificar fracciones algebraicas · 1º Bach (Academia Usero)', YT('kdlUqiFERbc')], ['Operaciones con fracciones algebraicas', YT('kSvsHKXL1M4')]]
+  },
+  {
+    id: 'ecuaciones', tema: 2, title: 'Ecuaciones', blurb: 'Bicuadradas, exponenciales, irracionales y logarítmicas',
+    gens: [['eq_bicuad', 'Bicuadrada', 'Básico'], ['eq_exp', 'Exponencial', 'Examen'], ['eq_rad', 'Irracional (con raíces)', 'Examen'], ['eq_log', 'Logarítmica', 'Examen'], ['abs_eq2', 'Con valor absoluto', 'Examen']],
+    theory: `
+<h3>Bicuadradas: $ax^4+bx^2+c=0$</h3><p>Cambio $t=x^2$, resuelve en $t$ y deshaz: $x=\\pm\\sqrt t$ (solo si $t\\ge0$).</p>
+<h3>Exponenciales</h3>
+<ul><li><strong>Misma base:</strong> $2^{3x-1} = \\frac14 = 2^{-2} \\Rightarrow 3x-1=-2$.</li><li><strong>Cambio de variable:</strong> si aparecen $b^{2x}$ y $b^x$, haz $t=b^x$. Recuerda $25^x=(5^x)^2=t^2$ y $5^{x+1}=5\\cdot5^x=5t$.</li><li><strong>Factor común:</strong> $3^{x+1}+3^x = 36 \\Rightarrow 3^x(3+1)=36 \\Rightarrow 3^x=9$.</li><li>Si no se puede igualar bases, toma logaritmos: $2^x = 7 \\Rightarrow x = \\frac{\\log 7}{\\log 2}$.</li></ul>
+<div class="example"><p class="ex-h">Ejemplo (tipo examen)</p><p>$25^x - 2\\cdot5^{x+1}+25=0$. Con $t=5^x$: $t^2-10t+25=0 \\Rightarrow t=5$ (doble) $\\Rightarrow 5^x=5 \\Rightarrow x=1$.</p></div>
+<h3>Irracionales (con raíces)</h3>
+<ol><li>Aísla una raíz en un miembro.</li><li>Eleva al cuadrado (cuidado: $(a-b)^2=a^2-2ab+b^2$).</li><li>Si queda otra raíz, aíslala y vuelve a elevar.</li><li><strong>Comprueba todas las soluciones en la ecuación original.</strong> Elevar al cuadrado crea soluciones falsas.</li></ol>
+<div class="example"><p class="ex-h">Ejemplo (tipo examen)</p><p>$\\sqrt{2x}+\\sqrt{5x-6}=4$. Aislando y elevando dos veces: $9x^2-260x+484=0 \\Rightarrow x=2,\\ x=\\frac{242}{9}$. Al comprobar, solo vale $x=2$.</p></div>
+<h3>Logarítmicas</h3>
+<ol><li>Agrupa en un solo logaritmo a cada lado (propiedades).</li><li>Iguala argumentos: $\\log A = \\log B \\Rightarrow A=B$. Un número suelto se escribe como logaritmo: $1 = \\log 10$.</li><li><strong>Comprueba que todos los argumentos son positivos.</strong></li></ol>
+<h3>Errores típicos</h3>
+<ul class="errs"><li>Dar los valores de $t$ sin deshacer el cambio.</li><li>No comprobar en irracionales y logarítmicas.</li><li>$\\log A - \\log B = \\log(A-B)$ ✗ (es $\\log\\frac AB$).</li><li>$5^{x+1} = 5^x+5$ ✗ (es $5\\cdot5^x$).</li></ul>`,
+    videos: [['Ecuaciones exponenciales: cambio de variable', YT('ssAZ3ZcCHBQ')], ['Exponenciales: misma base, cambio de variable y logaritmos', YT('q0A-P2zuriQ')], ['Ecuaciones irracionales con dos raíces (ejercicios de examen)', YT('gkLCoTBaC_g')], ['[1º Bachillerato] Ecuaciones logarítmicas', YT('3iMHVuM5UTc')], ['Examen de logaritmos y exponenciales 1º Bachillerato', YT('Dh4JDDJ6R0I')], ['Ecuaciones bicuadradas: cambio de variable', YT('GlGJSiZv4H8')]]
+  },
+  {
+    id: 'sistemas', tema: 2, title: 'Sistemas · Gauss', blurb: 'Sistemas 3×3 y su clasificación',
+    gens: [['gauss3', 'Gauss 3×3 y tipo', 'Examen']],
+    theory: `
+<h3>Método de Gauss</h3>
+<p>Se trabaja con la matriz ampliada y se hacen ceros por debajo de la diagonal con operaciones entre filas ($F_i \\to aF_i + bF_j$, intercambiar filas). Luego se despeja de abajo arriba.</p>
+<p>$$\\left(\\begin{array}{ccc|c} * & * & * & * \\\\ 0 & * & * & * \\\\ 0 & 0 & * & * \\end{array}\\right)$$</p>
+<h3>Clasificación (mira la última fila)</h3>
+<div class="formulas"><p>$az = b$ con $a\\ne0$ → <strong>Compatible determinado</strong> (una solución).</p><p>$0 = 0$ → <strong>Compatible indeterminado</strong> (infinitas). Se toma $z=\\lambda$ y se despejan $x$, $y$ en función de $\\lambda$.</p><p>$0 = b$ con $b\\ne0$ → <strong>Incompatible</strong> (sin solución).</p></div>
+<div class="example"><p class="ex-h">Ejemplo (tipo examen)</p><p>$\\begin{cases}3x+y+2z=6\\\\-2x+y-z=-5\\\\x+2y+z=1\\end{cases}$. Ponemos la 3ª arriba (empieza por $x$) y hacemos ceros: queda la última fila con $z$, así que es compatible determinado: $x=1,\\ y=-1,\\ z=2$.</p></div>
+<h3>Errores típicos</h3>
+<ul class="errs"><li>Equivocarse de signo al combinar filas. Comprueba siempre la solución en las <strong>tres</strong> ecuaciones originales.</li><li>Confundir $0=0$ (infinitas) con $0=b$ (ninguna).</li><li>En el indeterminado, no dar la solución en función del parámetro.</li></ul>`,
+    videos: [['Método de Gauss: sistema compatible determinado', YT('LK4T-J4o-ZY')], ['Sistema compatible indeterminado 3×3 · Gauss', YT('ERUAPI-jrH0')], ['Sistema incompatible 3×3 · Gauss', YT('__8Vg4ePRr4')]]
+  },
+  {
+    id: 'inecuaciones', tema: 2, title: 'Inecuaciones', blurb: 'Lineales, racionales, sistemas y con dos incógnitas',
+    gens: [['ineq_lin', 'Lineal con fracciones', 'Básico'], ['ineq_rat', 'Racional / 2º grado', 'Medio'], ['sys_ineq', 'Sistema de inecuaciones', 'Examen'], ['ineq_2var', 'Dos incógnitas', 'Medio']],
+    theory: `
+<h3>Lineales</h3>
+<p>Como una ecuación, con una diferencia: <strong>si multiplicas o divides por un número negativo, cambia el sentido</strong>. $$-5x \\ge 20 \\Rightarrow x \\le -4$$</p>
+<h3>Racionales y de 2º grado: tabla de signos</h3>
+<ol><li>Pasa todo a un miembro: $\\frac{P(x)}{Q(x)}\\ \\gtrless\\ 0$. No multipliques por el denominador, porque no sabes su signo.</li><li>Halla las raíces del numerador y del denominador y colócalas en la recta.</li><li>Estudia el signo de cada factor en cada tramo.</li><li>Las raíces del numerador entran si hay $\\le$ o $\\ge$. Las del denominador <strong>nunca</strong>.</li></ol>
+<div class="example"><p class="ex-h">Ejemplo</p><p>$\\frac{x^2+2x+1}{x}\\ge0 \\iff \\frac{(x+1)^2}{x}\\ge0$. El numerador nunca es negativo: el signo lo da $x$. Solución: $(0,+\\infty)\\cup\\{-1\\}$ (el $-1$ anula y vale por el $\\ge$).</p></div>
+<h3>Sistemas de inecuaciones</h3><p>Se resuelve cada una y la solución es la <strong>intersección</strong>. Puede ser vacía ($\\varnothing$).</p>
+<h3>Con dos incógnitas</h3><p>Se dibuja la recta (cambiando la desigualdad por $=$) y se prueba un punto que no esté en ella, por ejemplo $(0,0)$: si cumple, la solución es su semiplano. En un sistema, la solución es la zona común.</p>
+<h3>Cómo escribir la respuesta aquí</h3><p>Intervalos: <code>(-∞, -4]</code>, <code>[2, 5)</code>, unión con <code>∪</code> o <code>U</code>, puntos sueltos con llaves <code>{-1}</code>, vacío <code>∅</code>. Usa los botones de símbolos.</p>
+<h3>Errores típicos</h3>
+<ul class="errs"><li>No cambiar el sentido al dividir entre negativo.</li><li>Incluir en la solución un valor que anula el denominador.</li><li>Olvidar los puntos aislados (raíces dobles con $\\ge$ o $\\le$).</li><li>Hacer la unión en vez de la intersección en un sistema.</li></ul>`,
+    videos: [['Sistemas de inecuaciones con una incógnita', YT('3I4D2aQ5L1I')], ['Inecuación racional · ejercicio resuelto', YT('XfwBe7FYRZ8')], ['Sistemas de inecuaciones lineales con dos incógnitas (1º Bach)', YT('V8uPMLpoRMk')], ['Lista: Inecuaciones 1º Bachillerato', YTL('PLunRFUHsCA1zZMRNIivKY_e6ACoMHt3BI')]]
+  },
+  {
+    id: 'razones', tema: 3, title: 'Razones trigonométricas', blurb: 'Relaciones, cuadrantes y reducción',
+    gens: [['trig_from_one', 'Conocida una razón y el cuadrante', 'Examen'], ['trig_reduce', 'Reducir al 1.er cuadrante', 'Medio']],
+    theory: `
+<h3>Relaciones fundamentales</h3>
+<div class="formulas"><p>$$\\operatorname{sen}^2\\alpha + \\cos^2\\alpha = 1 \\qquad \\operatorname{tg}\\alpha = \\frac{\\operatorname{sen}\\alpha}{\\cos\\alpha} \\qquad 1+\\operatorname{tg}^2\\alpha = \\frac{1}{\\cos^2\\alpha}$$</p></div>
+<h3>Signos por cuadrante</h3>
+<div class="quad"><div><b>1.º</b> sen + · cos + · tg +</div><div><b>2.º</b> sen + · cos − · tg −</div><div><b>3.º</b> sen − · cos − · tg +</div><div><b>4.º</b> sen − · cos + · tg −</div></div>
+<div class="example"><p class="ex-h">Ejemplo (tipo examen)</p><p>$\\operatorname{tg}\\alpha=-\\frac17$, 4.º cuadrante. $1+\\frac1{49} = \\frac{50}{49} = \\frac1{\\cos^2\\alpha} \\Rightarrow \\cos^2\\alpha = \\frac{49}{50}$. En el 4.º el coseno es positivo: $\\cos\\alpha = \\frac{7}{\\sqrt{50}} = \\frac{7\\sqrt2}{10}$. Entonces $\\operatorname{sen}\\alpha = \\operatorname{tg}\\alpha\\cdot\\cos\\alpha = -\\frac{\\sqrt2}{10}$.</p></div>
+<h3>Reducción al primer cuadrante</h3>
+<ul><li>2.º: $\\operatorname{sen}(180^\\circ-\\alpha) = \\operatorname{sen}\\alpha$, $\\cos(180^\\circ-\\alpha) = -\\cos\\alpha$.</li><li>3.º: $\\operatorname{sen}(180^\\circ+\\alpha) = -\\operatorname{sen}\\alpha$, $\\cos(180^\\circ+\\alpha) = -\\cos\\alpha$.</li><li>4.º: $\\operatorname{sen}(360^\\circ-\\alpha) = -\\operatorname{sen}\\alpha$, $\\cos(360^\\circ-\\alpha) = \\cos\\alpha$.</li><li>Ángulos mayores de $360^\\circ$ o negativos: suma o resta vueltas.</li></ul>
+<div class="scroll"><table class="tt"><tr><th></th><th>$30^\\circ$</th><th>$45^\\circ$</th><th>$60^\\circ$</th></tr><tr><td>sen</td><td>$\\frac12$</td><td>$\\frac{\\sqrt2}2$</td><td>$\\frac{\\sqrt3}2$</td></tr><tr><td>cos</td><td>$\\frac{\\sqrt3}2$</td><td>$\\frac{\\sqrt2}2$</td><td>$\\frac12$</td></tr><tr><td>tg</td><td>$\\frac{\\sqrt3}3$</td><td>$1$</td><td>$\\sqrt3$</td></tr></table></div>
+<h3>Errores típicos</h3><ul class="errs"><li>Olvidar el signo del cuadrante al sacar la raíz.</li><li>Confundir qué razón da $1+\\operatorname{tg}^2\\alpha$ (da el <strong>coseno</strong>).</li></ul>`,
+    videos: [['Calcular razones trigonométricas conociendo el coseno y el cuadrante', YT('lCj7yx_vNLg')], ['Signos de las razones trigonométricas en cada cuadrante', YT('BSKnEOyYSHw')], ['Razones trigonométricas de cualquier ángulo sin calculadora', YT('0M3kNIDCd5g')]]
+  },
+  {
+    id: 'triangulos', tema: 3, title: 'Resolución de triángulos', blurb: 'Teoremas del seno y del coseno',
+    gens: [['tri_solve', 'Seno y coseno', 'Medio']],
+    theory: `
+<h3>Teorema del seno</h3><p>$$\\frac{a}{\\operatorname{sen}\\hat A} = \\frac{b}{\\operatorname{sen}\\hat B} = \\frac{c}{\\operatorname{sen}\\hat C}$$ Cada lado va con el seno de su ángulo <strong>opuesto</strong>. Úsalo si conoces un lado y su ángulo opuesto.</p>
+<h3>Teorema del coseno</h3><p>$$a^2 = b^2 + c^2 - 2bc\\cos\\hat A$$ Úsalo si conoces dos lados y el ángulo que forman, o los tres lados (despejando $\\cos\\hat A$).</p>
+<h3>¿Cuál uso?</h3>
+<ul><li>2 ángulos y 1 lado → $\\hat C = 180^\\circ - \\hat A - \\hat B$ y teorema del seno.</li><li>2 lados y el ángulo comprendido → coseno.</li><li>3 lados → coseno.</li><li>2 lados y un ángulo no comprendido → seno (puede haber dos soluciones).</li></ul>
+<h3>Errores típicos</h3><ul class="errs"><li>Calculadora en RAD en vez de DEG.</li><li>Olvidar la raíz final en el teorema del coseno.</li><li>Emparejar un lado con un ángulo que no es su opuesto.</li></ul>`,
+    videos: [['Resolución de triángulos: teoremas del seno y del coseno', YT('7Uu5rvYztL0')], ['Teorema del seno y del coseno · ejercicios de examen', YT('S6gqrxnof_0')], ['Examen global 1º Bach · problema de trigonometría', YT('S0Pe8-Yw54s')]]
+  }
+];
+// Simulacro con la estructura del global de 1.ª evaluación
+const EXAM_PLAN = [
+  { gen: 'log_props', pts: 1, title: 'Propiedades de los logaritmos' },
+  { gen: 'frac_ops', pts: 1, title: 'Opera y simplifica' },
+  { gen: 'eq_exp', pts: 1, title: 'Ecuación exponencial' },
+  { gen: 'eq_rad', pts: 1, title: 'Ecuación irracional' },
+  { gen: 'eq_log', pts: 1, title: 'Ecuación logarítmica' },
+  { gen: 'abs_eq2', pts: 1, title: 'Ecuación con valores absolutos' },
+  { gen: 'sys_ineq', pts: 2, title: 'Sistema de inecuaciones' },
+  { gen: 'gauss3', pts: 1, title: 'Sistema de ecuaciones (Gauss)' },
+  { gen: 'trig_from_one', pts: 1, title: 'Razones trigonométricas' }
+];
+
+
+
+// ---------- utilidades de interfaz ----------
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+window.__mjq = window.__mjq || [];
+function typeset(el) {
+  if (!el) return;
+  if (window.MathJax && MathJax.typesetPromise && MathJax.startup && MathJax.startup.document) {
+    const targets = [el].concat(el.querySelectorAll ? [] : []);
+    try { MathJax.typesetClear([el]); } catch (e) { }
+    // lo que está oculto (campos condicionales, soluciones plegadas) se compone al mostrarse
+    const hid = el.querySelectorAll ? [...el.querySelectorAll('[hidden], details:not([open])')] : [];
+    hid.forEach(h => h.classList.add('tex2jax_ignore'));
+    MathJax.typesetPromise(targets).catch(() => { }).finally(() => hid.forEach(h => h.classList.remove('tex2jax_ignore')));
+  }
+  else window.__mjq.push(el);
+}
+window.typeset = typeset;
+const PLAY = '<svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="4" fill="#d7263d"/><path d="M9 4.5v7l6-3.5z" fill="#fff"/></svg>';
+const GEN_NAME = {}; TOPICS.forEach(t => t.gens.forEach(([g, n, l]) => { if (!GEN_NAME[g]) GEN_NAME[g] = { n, l, topic: t.id }; }));
+const topicById = (id) => TOPICS.find(t => t.id === id);
+
+// ---------- progreso (solo en este navegador) ----------
+const KEY = 'cuadernoMatI:v1';
+let store = { topics: {}, exams: [] };
+try { const raw = localStorage.getItem(KEY); if (raw) store = Object.assign(store, JSON.parse(raw)); } catch (e) { }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { } };
+function record(topicId, gen, score) {
+  const t = store.topics[topicId] = store.topics[topicId] || { hist: [], n: 0, gens: {} };
+  t.hist.push(score); if (t.hist.length > 12) t.hist.shift(); t.n++;
+  t.gens[gen] = (t.gens[gen] || 0) + 1; save();
+}
+function mastery(topicId) { const t = store.topics[topicId]; if (!t || !t.hist.length) return null; return Math.round(100 * t.hist.reduce((a, b) => a + b, 0) / t.hist.length); }
+
+// ---------- vista previa de lo que escribe el alumno ----------
+function astTex(n, parentOp) {
+  switch (n.t) {
+    case 'num': return n.v === Infinity ? '\\infty' : Math.abs(n.v - Math.PI) < 1e-12 ? '\\pi' : Math.abs(n.v - Math.E) < 1e-12 ? 'e' : String(+n.v.toFixed(8)).replace('.', '{,}');
+    case 'var': return n.n === 't' ? '\\lambda' : n.n;
+    case 'neg': { const s = '-' + astTex(n.a, 'neg'); return parentOp === '*' || parentOp === '^' || parentOp === '-r' ? '(' + s + ')' : s; }
+    case 'fn': { const a = astTex(n.a); return n.f === 'sqrt' ? '\\sqrt{' + a + '}' : n.f === 'cbrt' ? '\\sqrt[3]{' + a + '}' : '\\' + (n.f === 'sen' ? 'operatorname{sen}' : n.f) + '\\left(' + a + '\\right)'; }
+    case 'op': {
+      if (n.o === '/') return '\\frac{' + astTex(n.a) + '}{' + astTex(n.b) + '}';
+      if (n.o === '^') { const b = astTex(n.a, '^'); return (n.a.t === 'op' || n.a.t === 'neg' ? '(' + astTex(n.a) + ')' : b) + '^{' + astTex(n.b) + '}'; }
+      if (n.o === '*') { const w = (c) => c.t === 'op' && (c.o === '+' || c.o === '-') ? '(' + astTex(c) + ')' : astTex(c, '*'); const A = w(n.a), B = w(n.b); const dot = /[0-9}]$/.test(A) && /^[0-9\\-]/.test(B) || (n.b.t === 'num'); return A + (dot ? '\\cdot ' : '\\,') + B; }
+      const B = n.o === '-' && n.b.t === 'op' && (n.b.o === '+' || n.b.o === '-') ? '(' + astTex(n.b) + ')' : astTex(n.b, n.o === '-' ? '-r' : '+');
+      const s = astTex(n.a) + ' ' + n.o + ' ' + B; return parentOp === '*' ? '(' + s + ')' : s;
+    }
+  }
+  return '';
+}
+
+// ---------- render de campos ----------
+const PH = { num: 'Ej.: -3/4   √2/2   2,5', set: 'Ej.: 2; -1/3   (o «ninguna»)', interval: 'Ej.: (-∞, 2] ∪ (5, +∞)   o   ∅', expr: 'Ej.: (x-1)/(x+2)', factor: 'Ej.: 2x(x-1)^2(x+3)', param: 'Ej.: 2 - 3λ' };
+function fieldHTML(f, pref) {
+  const id = pref + f.id;
+  if (f.kind === 'choice' || f.kind === 'multi') {
+    const type = f.kind === 'choice' ? 'radio' : 'checkbox';
+    return '<div class="field" data-f="' + f.id + '"' + (f.onlyIf ? ' data-only="' + esc(JSON.stringify(f.onlyIf)) + '"' : '') + '><span class="l" style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">' + (f.label || '') + '</span><div class="opts' + (f.kind === 'multi' || f.options.length <= 2 ? ' row' : '') + '">' + f.options.map((o, i) => '<label><input type="' + type + '" name="' + id + '" value="' + esc(o.v) + '" id="' + id + '-' + i + '"><span>' + o.label + '</span></label>').join('') + '</div><div class="err" hidden></div></div>';
+  }
+  return '<div class="field" data-f="' + f.id + '"' + (f.onlyIf ? ' data-only="' + esc(JSON.stringify(f.onlyIf)) + '" hidden' : '') + '><label class="l" for="' + id + '">' + (f.label || 'Respuesta') + '</label><div class="inrow"><input id="' + id + '" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(f.placeholder || PH[f.kind] || '') + '" data-kind="' + f.kind + '"><span class="mark" aria-hidden="true"></span></div><div class="prev"></div><div class="err" hidden></div></div>';
+}
+function readField(f, box, pref) {
+  const el = box.querySelector('[data-f="' + f.id + '"]');
+  if (f.kind === 'choice') { const c = el.querySelector('input:checked'); return c ? c.value : ''; }
+  if (f.kind === 'multi') return [...el.querySelectorAll('input:checked')].map(i => i.value);
+  return el.querySelector('input').value;
+}
+function visibleFields(fields, box) { return fields.filter(f => { const el = box.querySelector('[data-f="' + f.id + '"]'); return el && !el.hidden; }); }
+function wireFields(fields, box, pref) {
+  const sync = () => {
+    box.querySelectorAll('[data-only]').forEach(el => { const cond = JSON.parse(el.dataset.only); const ok = Object.entries(cond).every(([k, v]) => readField(fields.find(f => f.id === k), box, pref) === v); const was = el.hidden; el.hidden = !ok; if (was && ok) typeset(el); });
+  };
+  box.addEventListener('change', sync); sync();
+  let timer;
+  box.querySelectorAll('input[type=text]').forEach(inp => {
+    inp.addEventListener('focus', () => { box.__last = inp; });
+    inp.addEventListener('input', () => {
+      inp.closest('.field').classList.remove('ok', 'bad'); inp.closest('.field').querySelector('.mark').textContent = '';
+      clearTimeout(timer); timer = setTimeout(() => preview(inp), 350);
+    });
+  });
+}
+function preview(inp) {
+  const k = inp.dataset.kind, pv = inp.closest('.field').querySelector('.prev'); const v = inp.value.trim();
+  if (!v || !['num', 'expr', 'factor', 'param'].includes(k)) { pv.textContent = ''; return; }
+  try { const ast = parseExpr(v); pv.innerHTML = 'Has escrito: $' + astTex(ast) + '$'; typeset(pv); } catch (e) { pv.textContent = 'No lo entiendo todavía: ' + e.message; }
+}
+function paletteHTML(kinds) {
+  const keys = ['√', '^', '/', '(', ')', ';'];
+  if (kinds.includes('interval')) keys.push('∞', '∪', '[', ']', '{', '}', '∅');
+  if (kinds.includes('param')) keys.push('λ');
+  return '<div class="palette" aria-label="Símbolos">' + keys.map(k => '<button type="button" data-k="' + k + '">' + k + '</button>').join('') + '</div>';
+}
+function wirePalette(box) {
+  box.querySelectorAll('.palette button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
+  box.querySelectorAll('.palette button').forEach(b => b.addEventListener('click', () => {
+    const inp = box.__last && document.body.contains(box.__last) && !box.__last.closest('[hidden]') ? box.__last : [...box.querySelectorAll('input[type=text]')].find(i => !i.closest('[hidden]'));
+    if (!inp) return; const k = b.dataset.k; const ins = k === '√' ? '√(' : k;
+    const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? s;
+    inp.value = inp.value.slice(0, s) + ins + inp.value.slice(e); inp.focus(); inp.setSelectionRange(s + ins.length, s + ins.length); inp.dispatchEvent(new Event('input'));
+  }));
+}
+function gradeFields(fields, box, pref) {
+  const vis = visibleFields(fields, box); const res = {}, vals = {}; let parseErr = false;
+  vis.forEach(f => {
+    const el = box.querySelector('[data-f="' + f.id + '"]'); const er = el.querySelector('.err');
+    const raw = readField(f, box, pref);
+    const r = checkField(f, f.kind === 'multi' ? null : raw, f.kind === 'multi' ? raw : null);
+    if (r.err && (raw === '' || (Array.isArray(raw) && !raw.length))) { r.err = f.kind === 'choice' ? 'Elige una opción.' : f.kind === 'multi' ? 'Marca al menos uno.' : 'Falta esta respuesta.'; }
+    if (r.err) { er.hidden = false; er.textContent = r.err; parseErr = true; } else { er.hidden = true; }
+    res[f.id] = r; vals[f.id] = r.val; if (r.ast) vals[f.id + 'Ast'] = r.ast;
+  });
+  return { vis, res, vals, parseErr };
+}
+function paintFields(vis, res, box) {
+  vis.forEach(f => { const el = box.querySelector('[data-f="' + f.id + '"]'); el.classList.toggle('ok', res[f.id].ok); el.classList.toggle('bad', !res[f.id].ok); const m = el.querySelector('.mark'); if (m) m.textContent = res[f.id].ok ? '✓' : '✗'; });
+}
+function collectNotes(ex, g) {
+  const notes = [];
+  g.vis.forEach(f => { if (!g.res[f.id].ok && g.res[f.id].note) notes.push(g.res[f.id].note); });
+  try { (ex.diagnose(g.vals, g.res) || []).forEach(n => { if (!notes.includes(n)) notes.push(n); }); } catch (e) { }
+  return notes;
+}
+
+// ---------- vistas ----------
+const app = $('#app');
+let cur = null; // ejercicio en curso
+function setNav(v) { document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v)); }
+function route() {
+  const h = (location.hash || '#inicio').slice(1);
+  let m;
+  if ((m = h.match(/^(practicar|teoria)-([a-z-]+)$/)) && topicById(m[2])) { setNav('inicio'); return viewTopic(topicById(m[2]), m[1]); }
+  if (h === 'simulacro') { setNav('simulacro'); return viewExam(); }
+  if (h === 'progreso') { setNav('progreso'); return viewProgress(); }
+  setNav('inicio'); viewHome();
+}
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+
+function viewHome() {
+  const temas = [[1, 'Números reales'], [2, 'Álgebra'], [3, 'Trigonometría']];
+  app.innerHTML = '<section class="lead"><div><h1>Repasa, equivócate aquí y acierta en el examen</h1><p>Cada ejercicio es nuevo: los números cambian cada vez. Escribe tu resultado y el cuaderno lo corrige. Si fallas, te dice dónde suele estar el error y te guía paso a paso hasta encontrarlo.</p><p class="help">Los ejercicios siguen los temas 1, 2 y 3 del libro y el estilo del global de la 1.ª evaluación.</p>' +
+    '<div class="sheet demo" role="img" aria-label="Ejemplo de corrección de una ecuación irracional"><div class="stmt">Resuelve: $\\sqrt{2x}+\\sqrt{5x-6}=4$</div><div class="fake"><span>x = 2 ; 242/9</span><b>✗</b></div><div class="note"><span class="pen">Ojo aquí</span><p>$x=\\frac{242}{9}$ sale al elevar al cuadrado, pero no cumple la ecuación original: $\\frac{22}{3}+\\frac{34}{3}=\\frac{56}{3}\\ne 4$.</p></div></div></div>' +
+    '<div class="exam-cta"><h2>Simulacro del global</h2><p>9 preguntas con la misma estructura y puntuación que el examen del 19 de noviembre. Lo corriges al entregar.</p><div class="rows">' + EXAM_PLAN.map(q => '<span>' + q.title + ' · ' + q.pts + ' p</span>').join('') + '</div><a class="btn" href="#simulacro">Empezar simulacro</a></div></section>' +
+    temas.map(([n, name]) => '<section class="tema"><h2>Tema ' + n + ' <span>' + name + '</span></h2><div class="cards">' + TOPICS.filter(t => t.tema === n).map(cardHTML).join('') + '</div></section>').join('');
+  typeset(app);
+}
+function cardHTML(t) {
+  const m = mastery(t.id); const st = store.topics[t.id];
+  return '<div class="card"><h3>' + t.title + '</h3><p>' + t.blurb + '</p><div><div class="mrow"><span>' + (st ? st.n + ' ejercicio' + (st.n === 1 ? '' : 's') : 'Sin empezar') + '</span><span>' + (m == null ? '' : m + '% dominio') + '</span></div><div class="meter" aria-hidden="true"><i style="width:' + (m || 0) + '%"></i></div></div><div class="acts"><a class="btn" href="#practicar-' + t.id + '">Practicar</a><a class="btn ghost" href="#teoria-' + t.id + '">Teoría</a></div></div>';
+}
+
+let filterGen = null;
+function viewTopic(t, mode) {
+  app.innerHTML = '<div class="crumb"><a href="#inicio">← Temas</a> · Tema ' + t.tema + '</div><div class="thead"><h1>' + t.title + '</h1><div class="tabs" role="tablist"><a href="#teoria-' + t.id + '" class="' + (mode === 'teoria' ? 'on' : '') + '">Teoría y vídeos</a><a href="#practicar-' + t.id + '" class="' + (mode === 'practicar' ? 'on' : '') + '">Practicar</a></div></div><div id="pane"></div>';
+  const pane = $('#pane');
+  if (mode === 'teoria') {
+    pane.innerHTML = '<div class="theory"><article>' + t.theory + '</article><aside class="vids"><h3>Vídeos para entenderlo</h3>' + t.videos.map(([n, u]) => '<a class="vid" href="' + u + '" target="_blank" rel="noopener">' + PLAY + '<span>' + esc(n) + '</span></a>').join('') + '<a class="btn" href="#practicar-' + t.id + '">Practicar ' + t.title.toLowerCase() + '</a><p class="help">Se abren en YouTube.</p></aside></div>';
+    typeset(pane); return;
+  }
+  if (filterGen && !t.gens.some(g => g[0] === filterGen)) filterGen = null;
+  pane.innerHTML = '<div class="chips" role="group" aria-label="Tipo de ejercicio"><button class="chip' + (filterGen ? '' : ' on') + '" data-g="">Todos</button>' + t.gens.map(([g, n, l]) => '<button class="chip' + (filterGen === g ? ' on' : '') + '" data-g="' + g + '">' + n + '<em>' + l + '</em></button>').join('') + '</div><div id="exbox"></div>';
+  pane.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { filterGen = c.dataset.g || null; pane.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c)); newExercise(t); }));
+  newExercise(t);
+}
+
+function newExercise(t) {
+  const pool = filterGen ? [filterGen] : t.gens.map(g => g[0]);
+  let gen = R.pick(pool); if (cur && pool.length > 1 && gen === cur.gen && R.chance(0.6)) gen = R.pick(pool);
+  let ex; for (let i = 0; i < 5 && !ex; i++) { try { ex = G[gen](); } catch (e) { ex = null; } }
+  cur = { ex, gen, topic: t, tries: 0, helped: false, recorded: false, guide: null };
+  renderExercise();
+}
+function renderExercise() {
+  const { ex, gen, topic } = cur; const info = topic.gens.find(g => g[0] === gen);
+  const box = $('#exbox');
+  const kinds = ex.fields.map(f => f.kind);
+  const needsPal = kinds.some(k => !['choice', 'multi'].includes(k));
+  box.innerHTML = '<article class="sheet" id="sheet"><div class="stop"><span class="tag">' + info[1] + ' · <span class="lvl-' + info[2] + '">' + info[2] + '</span></span><span class="tries" id="tries"></span></div><div class="stmt">' + ex.statement + '</div>' +
+    '<form id="ans" novalidate><div class="fields">' + ex.fields.map(f => fieldHTML(f, 'a-')).join('') + '</div>' + (needsPal ? paletteHTML(kinds) : '') +
+    '<div class="actions"><button class="btn" type="submit">Comprobar</button><button class="btn ghost" type="button" id="bHelp">Ayúdame paso a paso</button><button class="btn ghost" type="button" id="bSol">Ver solución</button><button class="btn ghost" type="button" id="bNext">Otro ejercicio →</button></div></form>' +
+    '<div id="fb"></div><div id="guide"></div><div id="sol"></div></article>';
+  const form = $('#ans');
+  wireFields(ex.fields, form, 'a-'); wirePalette(form);
+  form.addEventListener('submit', (e) => { e.preventDefault(); checkMain(); });
+  $('#bHelp').addEventListener('click', () => startGuide(true));
+  $('#bSol').addEventListener('click', showSolution);
+  $('#bNext').addEventListener('click', () => newExercise(topic));
+  typeset(box);
+}
+function checkMain() {
+  const form = $('#ans'); const g = gradeFields(cur.ex.fields, form, 'a-');
+  if (g.parseErr) return;
+  paintFields(g.vis, g.res, form);
+  cur.tries++; $('#tries').textContent = 'Intento ' + cur.tries;
+  const ok = g.vis.every(f => g.res[f.id].ok); const fb = $('#fb');
+  if (ok) {
+    const score = cur.tries === 1 && !cur.helped ? 1 : 0.5;
+    if (!cur.recorded) { record(cur.topic.id, cur.gen, score); cur.recorded = true; }
+    fb.innerHTML = '<div class="note good"><span class="pen">' + (score === 1 ? '¡Perfecto a la primera!' : '¡Bien! Ahora sí') + '</span><p>' + (score === 1 ? 'Sigue con otro para afianzarlo.' : 'Prueba otro del mismo tipo sin ayuda.') + '</p><div class="actions" style="margin-top:8px"><button class="btn" type="button" id="bNext2">Otro ejercicio →</button><button class="btn ghost" type="button" id="bSol2">Ver la resolución</button></div></div>';
+    $('#bNext2').addEventListener('click', () => newExercise(cur.topic)); $('#bSol2').addEventListener('click', showSolution);
+    typeset(fb); return;
+  }
+  const notes = collectNotes(cur.ex, g);
+  fb.innerHTML = '<div class="note"><span class="pen">' + (notes.length ? 'Ojo aquí' : 'Todavía no') + '</span>' + (notes.length ? notes.map(n => '<p>' + n + '</p>').join('') : '<p>Los campos en rojo no son correctos. ' + (cur.tries === 1 ? 'Revisa tus cálculos y vuelve a intentarlo, o sigue los pasos de abajo para ver dónde falla.' : 'Sigue los pasos de abajo: cada uno se corrige por separado.') + '</p>') + '</div>';
+  typeset(fb);
+  startGuide(false);
+}
+function startGuide(byButton) {
+  if (byButton) cur.helped = true;
+  if (cur.guide) { if (byButton) $('#guide').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+  cur.helped = true; cur.guide = { i: 0, wrong: 0, done: [] };
+  renderGuide();
+}
+function renderGuide() {
+  const gd = cur.guide, steps = cur.ex.steps; const box = $('#guide');
+  let h = '<div class="guide"><h3>Vamos paso a paso</h3>';
+  steps.forEach((s, i) => {
+    if (i < gd.i) h += '<div class="step done"><div class="sq"><span class="n">' + (i + 1) + '</span>' + s.q + '</div><div class="got">✓ ' + ansHTML(s.field) + (gd.done[i] === 'shown' ? ' <span style="color:var(--soft);font-weight:400">(te lo he dado)</span>' : '') + '</div></div>';
+    else if (i === gd.i) h += '<div class="step" id="curStep"><div class="sq"><span class="n">' + (i + 1) + '</span>' + s.q + '</div><form id="stepForm" novalidate><div class="fields">' + fieldHTML(Object.assign({}, s.field, { id: 's' + i, label: ' ' }), 'st-') + '</div>' + (['choice', 'multi'].includes(s.field.kind) ? '' : paletteHTML([s.field.kind])) + '<div class="actions"><button class="btn" type="submit">Comprobar paso</button><button class="btn ghost" type="button" id="bShow">No lo sé, enséñamelo</button></div></form><div id="stepHint"></div></div>';
+  });
+  if (gd.i >= steps.length) h += '<div class="step done"><div class="sq">Ya tienes todos los pasos. <strong>Escribe ahora la respuesta final arriba</strong> y pulsa Comprobar.</div></div>';
+  h += '</div>';
+  box.innerHTML = h;
+  const sf = $('#stepForm');
+  if (sf) {
+    const s = steps[gd.i]; const fdef = Object.assign({}, s.field, { id: 's' + gd.i });
+    wireFields([fdef], sf, 'st-'); wirePalette(sf);
+    sf.addEventListener('submit', (e) => {
+      e.preventDefault(); const g = gradeFields([fdef], sf, 'st-'); if (g.parseErr) return; paintFields(g.vis, g.res, sf);
+      if (g.res[fdef.id].ok) { gd.done[gd.i] = 'ok'; gd.i++; gd.wrong = 0; renderGuide(); return; }
+      gd.wrong++; const hb = $('#stepHint');
+      const extra = g.res[fdef.id].note ? '<p style="margin:6px 0 0">' + g.res[fdef.id].note + '</p>' : '';
+      if (gd.wrong >= 2) hb.innerHTML = '<div class="hint"><b>Mira:</b>la respuesta de este paso es ' + ansHTML(s.field) + '. ' + (s.hint ? s.hint : '') + '<div class="actions" style="margin-top:8px"><button class="btn ghost" type="button" id="bCont">Entendido, siguiente paso</button></div></div>';
+      else hb.innerHTML = '<div class="hint"><b>Pista:</b>' + (s.hint || 'Repasa la teoría de este paso en la pestaña de teoría.') + extra + '</div>';
+      typeset(hb); const bc = $('#bCont'); if (bc) bc.addEventListener('click', () => { gd.done[gd.i] = 'shown'; gd.i++; gd.wrong = 0; renderGuide(); });
+    });
+    $('#bShow').addEventListener('click', () => { const hb = $('#stepHint'); hb.innerHTML = '<div class="hint"><b>Mira:</b>' + (s.hint ? s.hint + ' ' : '') + 'Resultado de este paso: ' + ansHTML(s.field) + '<div class="actions" style="margin-top:8px"><button class="btn ghost" type="button" id="bCont">Siguiente paso</button></div></div>'; typeset(hb); $('#bCont').addEventListener('click', () => { gd.done[gd.i] = 'shown'; gd.i++; gd.wrong = 0; renderGuide(); }); });
+  }
+  typeset(box);
+}
+function showSolution() {
+  if (!cur.recorded) { record(cur.topic.id, cur.gen, 0); cur.recorded = true; }
+  const box = $('#sol');
+  box.innerHTML = '<div class="sol"><h3>Resolución</h3>' + cur.ex.solution + '<p class="final">Respuesta: ' + visibleOrAll(cur.ex.fields).map(f => (f.label && f.label.trim() ? f.label + ' ' : '') + ansHTML(f)).join(' · ') + '</p><div class="actions"><button class="btn" type="button" id="bNext3">Otro ejercicio de este tipo →</button></div></div>';
+  $('#bNext3').addEventListener('click', () => { filterGen = cur.gen; newExercise(cur.topic); window.scrollTo({ top: $('#pane').offsetTop - 10 }); });
+  typeset(box); box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+const visibleOrAll = (fields) => fields.filter(f => !f.dummy && !(f.kind === 'choice' && false));
+
+// ---------- simulacro ----------
+let exam = null, tick = null;
+function viewExam() {
+  if (!exam || exam.graded === undefined) exam = null;
+  if (!exam) {
+    app.innerHTML = '<div class="thead"><h1>Simulacro del global</h1></div><div class="score"><div><p>Mismas preguntas y puntuación que la prueba global de la 1.ª evaluación, con números nuevos. Resuélvelo en papel como en el examen y escribe aquí solo los resultados. Al entregar verás la nota, qué has fallado y la resolución completa.</p><p class="help">Tiempo orientativo: 1 h 30 min. El reloj no corta el examen.</p></div><button class="btn" id="bStart">Empezar ahora</button></div><table class="stats"><tr><th>Pregunta</th><th class="n">Puntos</th></tr>' + EXAM_PLAN.map((q, i) => '<tr><td>' + (i + 1) + '. ' + q.title + '</td><td class="n">' + q.pts + '</td></tr>').join('') + '</table>';
+    $('#bStart').addEventListener('click', startExam); return;
+  }
+  renderExam();
+}
+function startExam() {
+  exam = { qs: EXAM_PLAN.map(q => { let ex; for (let i = 0; i < 5 && !ex; i++) { try { ex = G[q.gen](); } catch (e) { } } return Object.assign({ ex }, q); }), t0: Date.now(), graded: false };
+  renderExam();
+}
+function renderExam() {
+  clearInterval(tick);
+  app.innerHTML = '<div class="thead"><h1>Simulacro del global</h1><span class="timer" id="timer"></span></div>' + (exam.graded ? scoreHTML() : '') + '<div class="exam-list">' + exam.qs.map((q, i) => '<article class="sheet" data-q="' + i + '"><div class="qhead"><h2>' + (i + 1) + '. ' + q.title + '</h2><span class="pts">' + (exam.graded ? fmtPts(q.got) + ' / ' : '') + q.pts + ' p</span></div><div class="stmt">' + q.ex.statement + '</div><form novalidate><div class="fields">' + q.ex.fields.map(f => fieldHTML(f, 'e' + i + '-')).join('') + '</div>' + (exam.graded ? '' : paletteHTML(q.ex.fields.map(f => f.kind))) + '</form><div class="fbq"></div></article>').join('') + '</div>' +
+    (exam.graded ? '<div class="actions" style="margin-top:20px"><button class="btn" id="bNew">Hacer otro simulacro</button><a class="btn ghost" href="#progreso">Ver mi progreso</a></div>' : '<div class="actions" style="margin-top:20px" id="sendBox"><button class="btn" id="bSend">Entregar examen</button></div>');
+  exam.qs.forEach((q, i) => { const form = app.querySelector('[data-q="' + i + '"] form'); wireFields(q.ex.fields, form, 'e' + i + '-'); wirePalette(form); if (q.raw) restore(q, form, i); });
+  if (exam.graded) { exam.qs.forEach((q, i) => paintExam(q, i)); $('#bNew').addEventListener('click', () => { exam = null; viewExam(); window.scrollTo(0, 0); }); }
+  else {
+    $('#bSend').addEventListener('click', () => { const sb = $('#sendBox'); sb.innerHTML = '<span class="confirm">¿Entregar ya? Después no podrás cambiar respuestas. <button class="btn" id="bYes">Sí, entregar</button><button class="btn ghost" id="bNo">Seguir</button></span>'; $('#bYes').addEventListener('click', gradeExam); $('#bNo').addEventListener('click', () => { sb.innerHTML = '<button class="btn" id="bSend">Entregar examen</button>'; renderExamSendRebind(); }); });
+    const tm = $('#timer'); const upd = () => { const s = Math.floor((Date.now() - exam.t0) / 1000), left = 5400 - s; tm.textContent = (left < 0 ? '+' : '') + Math.floor(Math.abs(left) / 60) + ':' + String(Math.abs(left) % 60).padStart(2, '0'); tm.style.color = left < 0 ? 'var(--red)' : ''; }; upd(); tick = setInterval(upd, 1000);
+  }
+  typeset(app);
+}
+function renderExamSendRebind() { $('#bSend').addEventListener('click', () => { const sb = $('#sendBox'); sb.innerHTML = '<span class="confirm">¿Entregar ya? Después no podrás cambiar respuestas. <button class="btn" id="bYes">Sí, entregar</button><button class="btn ghost" id="bNo">Seguir</button></span>'; $('#bYes').addEventListener('click', gradeExam); $('#bNo').addEventListener('click', () => { sb.innerHTML = '<button class="btn" id="bSend">Entregar examen</button>'; renderExamSendRebind(); }); }); }
+const fmtPts = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
+function restore(q, form, i) {
+  Object.entries(q.raw).forEach(([id, v]) => { const el = form.querySelector('[data-f="' + id + '"]'); if (!el) return; if (Array.isArray(v)) el.querySelectorAll('input').forEach(c => { c.checked = v.includes(c.value); }); else if (el.querySelector('input[type=text]')) el.querySelector('input[type=text]').value = v; else el.querySelectorAll('input').forEach(c => { c.checked = c.value === v; }); });
+  form.dispatchEvent(new Event('change')); form.querySelectorAll('input').forEach(x => { x.disabled = true; });
+}
+function gradeExam() {
+  clearInterval(tick);
+  let total = 0;
+  exam.qs.forEach((q, i) => {
+    const form = app.querySelector('[data-q="' + i + '"] form');
+    q.raw = {}; q.ex.fields.forEach(f => { q.raw[f.id] = readField(f, form, 'e' + i + '-'); });
+    const g = gradeFields(q.ex.fields, form, 'e' + i + '-');
+    form.querySelectorAll('.err').forEach(e => { e.hidden = true; });
+    const blank = g.vis.filter(f => g.res[f.id].err);
+    const okN = g.vis.filter(f => g.res[f.id].ok).length;
+    const tipoBad = q.gen === 'gauss3' && g.res.tipo && !g.res.tipo.ok;
+    q.got = tipoBad ? 0 : (g.vis.length ? q.pts * okN / g.vis.length : 0);
+    q.notes = blank.length === g.vis.length ? ['Sin responder.'] : collectNotes(q.ex, g);
+    q.g = g; total += q.got;
+  });
+  exam.total = Math.round(total * 100) / 100; exam.graded = true;
+  store.exams.push({ d: new Date().toLocaleDateString('es-ES'), s: exam.total, min: Math.round((Date.now() - exam.t0) / 60000), per: exam.qs.map(q => [q.gen, q.got, q.pts]) }); if (store.exams.length > 20) store.exams.shift(); save();
+  exam.qs.forEach(q => { const t = GEN_NAME[q.gen]; if (t) record(t.topic, q.gen, q.got / q.pts); });
+  renderExam(); window.scrollTo(0, 0);
+}
+function scoreHTML() {
+  const weak = exam.qs.filter(q => q.got < q.pts - 1e-9);
+  return '<div class="score"><div class="big">' + fmtPts(exam.total) + '<small> / 10</small></div><div><p>' + (exam.total >= 9 ? 'Excelente. Mantén el ritmo con otro simulacro dentro de unos días.' : exam.total >= 5 ? 'Aprobado. Repasa las preguntas en rojo: abajo tienes el error concreto y la resolución.' : 'Todavía flojo, pero ya sabes dónde: practica primero los tipos que has fallado.') + '</p>' + (weak.length ? '<p class="help">Para practicar: ' + weak.map(q => { const t = GEN_NAME[q.gen]; return '<a href="#practicar-' + t.topic + '" data-gen="' + q.gen + '">' + q.title + '</a>'; }).join(' · ') + '</p>' : '') + '</div></div>';
+}
+function paintExam(q, i) {
+  const art = app.querySelector('[data-q="' + i + '"]'); const form = art.querySelector('form');
+  const vis = visibleFields(q.ex.fields, form);
+  vis.forEach(f => { const r = q.g.res[f.id]; if (!r) return; const el = form.querySelector('[data-f="' + f.id + '"]'); el.classList.toggle('ok', r.ok); el.classList.toggle('bad', !r.ok); const m = el.querySelector('.mark'); if (m) m.textContent = r.ok ? '✓' : '✗'; });
+  const full = q.got >= q.pts - 1e-9;
+  art.querySelector('.fbq').innerHTML = (full ? '<div class="note good"><span class="pen">Bien</span></div>' : '<div class="note"><span class="pen">Revisa</span>' + (q.notes.length ? q.notes.map(n => '<p>' + n + '</p>').join('') : '<p>Respuesta incorrecta. Compara con la resolución.</p>') + '<p>Correcto: ' + q.ex.fields.filter(f => !f.dummy).map(f => (f.label && f.label.trim() ? f.label + ' ' : '') + ansHTML(f)).join(' · ') + '</p></div>') + '<details class="sol"><summary>Ver resolución completa</summary>' + q.ex.solution + '</details>';
+}
+app.addEventListener('click', (e) => { const a = e.target.closest('a[data-gen]'); if (a) filterGen = a.dataset.gen; });
+app.addEventListener('toggle', (e) => { if (e.target.matches && e.target.matches('details') && e.target.open && !e.target.__ts) { e.target.__ts = 1; typeset(e.target); } }, true);
+
+// ---------- progreso ----------
+function viewProgress() {
+  const rows = TOPICS.map(t => { const st = store.topics[t.id]; const m = mastery(t.id); return '<tr><td><a href="#practicar-' + t.id + '">' + t.title + '</a><div class="meter" style="margin-top:6px;max-width:260px"><i style="width:' + (m || 0) + '%"></i></div></td><td class="n">' + (st ? st.n : 0) + '</td><td class="n">' + (m == null ? '—' : m + '%') + '</td></tr>'; }).join('');
+  const ex = store.exams.slice().reverse();
+  app.innerHTML = '<div class="thead"><h1>Tu progreso</h1></div><p class="help" style="margin-top:-6px">El dominio es la media de tus últimos 12 ejercicios de cada tema: acierto a la primera cuenta 1, con ayuda 0,5 y mirar la solución 0. Se guarda solo en este navegador.</p>' +
+    '<div class="scroll"><table class="stats"><tr><th>Tema</th><th class="n">Ejercicios</th><th class="n">Dominio</th></tr>' + rows + '</table></div>' +
+    '<h2 style="font-size:22px;margin:28px 0 10px">Simulacros</h2>' + (ex.length ? '<div class="scroll"><table class="stats"><tr><th>Fecha</th><th class="n">Nota</th><th class="n">Minutos</th></tr>' + ex.map(e => '<tr><td>' + esc(e.d) + '</td><td class="n">' + fmtPts(e.s) + '</td><td class="n">' + e.min + '</td></tr>').join('') + '</table></div>' : '<p>Aún no has hecho ninguno. <a href="#simulacro">Haz el primero</a>.</p>') +
+    '<div style="margin-top:28px" id="resetBox"><button class="btn red" id="bReset">Borrar mi progreso</button></div>';
+  $('#bReset').addEventListener('click', () => { $('#resetBox').innerHTML = '<span class="confirm">Se borrarán todos los datos. <button class="btn red" id="bR2">Sí, borrar</button><button class="btn ghost" id="bR3">Cancelar</button></span>'; $('#bR2').addEventListener('click', () => { store = { topics: {}, exams: [] }; save(); viewProgress(); }); $('#bR3').addEventListener('click', viewProgress); });
+}
+
+route();
+}
+</script>
+
+</body></html>
